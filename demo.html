@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final demo | Team Hover</title>
+  <meta name="description" content="The Hover final demo: a fan-powered arm that lifts itself to 45 degrees under proportional control.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html">Overview</a>
+      <a href="components.html">Components</a>
+      <a href="demo.html" aria-current="page">Final demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== The demo video goes first: it is the main thing a visitor came to see. ===== -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Final demo</p>
+      <h1>Hovering at 45&deg;</h1>
+      <p class="lede">The full system running together: the arm starts hanging, the controller starts, and the fan lifts the arm until it settles near the 45&deg; target.</p>
+      <div style="margin-top:32px">
+        <!-- VIDEO: put your final demo here. For a file in the media folder:
+             <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div>
+             For an unlisted YouTube video, paste YouTube's Share > Embed iframe inside <div class="video"> ... </div> instead. -->
+        <div class="video-slot" role="img" aria-label="Placeholder for the final demo video">
+          <div><div class="play">&#9654;</div><p><strong>Video: the arm lifting itself and hovering at 45&deg;</strong><br><code>media/final-demo.mp4</code></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== (a) What the demo should show. Rubric: describe how your invention functions. ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">What you are watching</p>
+          <h2>How the demo works</h2>
+          <p>Our invention is a fan on the end of a pivoting arm. When the program starts, the Pico reads the arm&rsquo;s angle about 20 times a second. Whenever the arm is away from the 45&deg; target, the Pico sets the fan&rsquo;s power in proportion to the error, using a transistor to switch battery power to the motor. The thrust moves the arm, the potentiometer reports the new angle, and the cycle repeats until the arm hangs in the air near the target.</p>
+          <p><strong>Success looks like:</strong> the arm rises on its own, stops swinging, and stays near 45&deg; with nobody touching it.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Control law</p>
+          <h2>Proportional control</h2>
+<p class="equation">error = 45&deg; &minus; &theta;
+power = 65535 &times; (&minus;error / 90&deg;)
+power is clipped to 0 &hellip; 65535</p>
+          <p>Fan power grows with the size of the error. 65535 is full power for the Pico&rsquo;s 16-bit PWM, and the clip keeps the command inside what the hardware accepts. The fan can only push one way, so a negative command just means &ldquo;fan off.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Design: optional, but a plot that explains a decision makes a project page much stronger. ===== -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Design</p>
+        <h2>We simulated it before we built it</h2>
+        <p>Before wiring the motor, we fit an ODE model of the arm to data from letting it swing freely, then simulated the controller across a range of gains, <em>K<sub>p</sub></em>.</p>
+        <p>The simulation made three predictions to check on the real rig:</p>
+        <ul>
+          <li>With too little gain, the arm never gets close to the target.</li>
+          <li>More gain gets closer to 45&deg; but swings more before settling.</li>
+          <li>Even the highest gain settles a few degrees <em>below</em> 45&deg;. That steady offset is a known limit of proportional-only control.</li>
+        </ul>
+      </div>
+      <figure class="frame">
+        <a class="zoom" href="media/sim-gain-sweep.png" title="Open full size"><img src="media/sim-gain-sweep.png" alt="Plot of simulated arm angle versus time for about ten gain values. All start near 120 degrees and oscillate; higher-gain curves settle closer to the dashed 45-degree target line but stay slightly below it." loading="lazy" width="843" height="686"></a>
+        <figcaption>Simulated angle over time for increasing gain <em>K<sub>p</sub></em>. Dashed line: the 45&deg; target.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Build steps: one <li> per step, text on the left and photo on the right. ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Build</p>
+        <h2>Putting it together</h2>
+        <p>The motor runs off the battery, so this wiring is about keeping that power away from the Pico. Each component is described in more detail on the <a href="components.html">components page</a>.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Power the breadboard from the battery</h3>
+            <p>Battery red lead to the + rail, black lead to the &minus; rail. Then connect a Pico <code>GND</code> pin to the &minus; rail so the Pico and the battery share a common ground.</p>
+          </div>
+          <figure class="frame"><a class="zoom" href="media/heli-step1-power.jpg" title="Open full size"><img src="media/heli-step1-power.jpg" alt="A battery pack connected by alligator clips to the breadboard's power rails." loading="lazy"></a></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Extend the motor leads</h3>
+            <p>Clip a jumper onto each of the motor&rsquo;s two wires so they reach the breadboard. Keep track of which is which: reversed, the fan blows down instead of up.</p>
+          </div>
+          <figure class="frame"><a class="zoom" href="media/heli-step2-motor.jpg" title="Open full size"><img src="media/heli-step2-motor.jpg" alt="The motor's red and blue wires extended with alligator clips and jumper wires." loading="lazy"></a></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Wire the transistor</h3>
+            <p>TIP31C in rows 1&ndash;3, letters facing you. Base to <code>GP15</code>, collector to the motor&rsquo;s blue (negative) lead, emitter to the &minus; rail, and the motor&rsquo;s red lead to the + rail. The transistor now sits between the motor and ground and decides how much current flows.</p>
+          </div>
+          <figure class="frame"><a class="zoom" href="media/heli-step3-transistor.jpg" title="Open full size"><img src="media/heli-step3-transistor.jpg" alt="Close-up of the transistor on the breadboard next to the propeller and wiring." loading="lazy"></a></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Wire the potentiometer to the Pico</h3>
+            <p>Exactly as in <a href="components.html#potentiometer">component 01</a>: center pin to <code>GP26</code>, outer pins to the Pico&rsquo;s own <code>3V3</code> and <code>GND</code>.</p>
+            <div class="callout warn"><p>Never connect the potentiometer to the battery&rsquo;s + rail; that voltage would destroy the Pico. Keep fingers and hair clear of the propeller, and don&rsquo;t let the alligator clips touch each other.</p></div>
+          </div>
+          <figure class="frame"><a class="zoom" href="media/pot-wire-signal.jpg" title="Open full size"><img src="media/pot-wire-signal.jpg" alt="The potentiometer's center pin wired to GP26 on the Pico." loading="lazy"></a></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Code</p>
+        <h2>The flight program</h2>
+        <p>About 30 lines of MicroPython. To run it, open it in Thonny, choose the <em>MicroPython (Raspberry Pi Pico)</em> interpreter, and press Run. Calibrate <code>theta0</code> and <code>theta90</code> for your rig first, using the procedure from component 01.</p>
+      </div>
+      <details class="code" open>
+        <summary>code/helicopter_hover.py</summary>
+<pre><code class="language-python"># Final demo: make the helicopter hover at a target angle
+# Proportional control: the fan's power is proportional to the angle error.
+# Wiring: potentiometer center pin -&gt; GP26 (outer pins to 3V3 and GND on the Pico,
+#         NOT the battery rail); GP15 -&gt; transistor base; motor and battery on the
+#         breadboard rails, switched by the transistor. See demo.html for photos.
+from machine import Pin, PWM, ADC
+from time import sleep
+
+pwm = PWM(Pin(15))
+pwm.freq(10000)
+adc = ADC(Pin(26))
+
+setpoint = 45
+invert_flag = True
+
+if invert_flag:
+    theta0 = 34000
+    theta90 = 9200
+else:
+    theta0 = 9200
+    theta90 = 34000
+
+while True:
+    pot_value = adc.read_u16()
+
+    theta_value = 90.0*(pot_value-theta0)/(theta90-theta0)
+
+    error = setpoint - theta_value
+    control_signal = 65535 * (-1*error / 90)
+
+    out_val = min(65535, int(control_signal))
+    out_val = max(0, out_val)
+    pwm.duty_u16(out_val)
+
+
+    print(f"theta: {theta_value}, setpoint: {setpoint}, pot: {pot_value}")
+    print(f"control {control_signal} Error: {error}, Duty: {out_val}")
+    sleep(0.05)</code></pre>
+      </details>
+      <a class="code-link" href="code/helicopter_hover.py">Download helicopter_hover.py</a>
+    </div>
+  </section>
+
+  <!-- ===== Results and next steps. Partial success is fine; document exactly what does and doesn't work. ===== -->
+  <section class="section" id="next">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Results</p>
+        <h2>What worked</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Test</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Arm lifts from hanging with no help</td><td><span class="yes">Yes</span></td></tr>
+              <tr><td>Arm stops swinging and holds steady</td><td><span class="yes">Yes</span>, settles in <mark class="todo">TODO: seconds, from the video</mark></td></tr>
+              <tr><td>Holds exactly 45&deg;</td><td><span class="no">Close</span>, settles at <mark class="todo">TODO: angle from the printout</mark></td></tr>
+              <tr><td>Target can be changed with the buttons</td><td><span class="no">Not yet</span>, see next steps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Next steps</p>
+        <h2>What we would do next</h2>
+        <ul class="checklist">
+          <li><strong>Merge the button interface into the flight code</strong> so the target can change without re-uploading the program. Both pieces work; they just haven&rsquo;t been combined into one loop.</li>
+          <li><strong>Remove the steady offset</strong> by adding an integral term (PI control), testing it in the simulator first.</li>
+          <li><strong>Log the angle during flight</strong> with the file-writing code from our sensor lab, and plot the measured response against the simulation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards">
+        <a class="card" href="components.html">
+          <p class="eyebrow">&larr; Page 2</p>
+          <h2>Components</h2>
+          <p>How each part was wired and tested on its own.</p>
+        </a>
+        <a class="card" href="index.html">
+          <p class="eyebrow">Page 1</p>
+          <h2>Overview</h2>
+          <p>Back to the project summary.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Team Hover &middot; ENGR 1050 final project, University of Pennsylvania</p>
+    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>
