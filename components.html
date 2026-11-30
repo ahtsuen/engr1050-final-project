@@ -3,539 +3,564 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Components | Team Hover</title>
-  <meta name="description" content="Each component of the Hover project tested on its own: potentiometer, PWM LED, transistor switch, and button interface.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>PicoRover | Hardware &amp; Software</title>
+  <meta name="description" content="Explore PicoRover hardware, component photos, wiring roles, and the MicroPython tests that bring the rover to life.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d1a'/%3E%3Cpath d='M7 18h18M10 14h12l3 4v5H7v-5l3-4Zm3 9v2m6-2v2' fill='none' stroke='%2345c8ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='18' r='1' fill='%2393f5ff'/%3E%3Ccircle cx='20' cy='18' r='1' fill='%2393f5ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <a class="brand" href="index.html"><span class="brand-mark">PR</span>PicoRover</a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html">Overview</a>
       <a href="components.html" aria-current="page">Components</a>
-      <a href="demo.html">Final demo</a>
+      <span class="nav-upcoming">Final demo <small>SOON</small></span>
     </nav>
   </div>
 </header>
 
 <main>
-
-  <section class="hero">
+  <section class="hero components-hero">
     <div class="container">
-      <p class="eyebrow">Demonstration of components</p>
-      <h1>Every part, tested on its own</h1>
-      <p class="lede">Before connecting anything to the battery, we got each component working by itself. For each one: what it is, how we wired it, the code we ran, and photos and video showing it working as expected.</p>
-    </div>
-  </section>
-
-  <!-- ===== Component index. One row per component; the link jumps to its section below. ===== -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="table-wrap">
-        <table class="index-table">
-          <thead><tr><th>#</th><th>Component</th><th>Role in the project</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>01</td><td><a href="#potentiometer">Potentiometer angle sensor</a></td><td>Measures the arm&rsquo;s angle</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>02</td><td><a href="#led-pwm">LED with PWM</a></td><td>Practice for variable motor power</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>03</td><td><a href="#transistor">Transistor switch</a></td><td>Switches battery power to the motor</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>04</td><td><a href="#interface">Button and LED interface</a></td><td>Lets a user set the target angle</td><td><span class="status warn">Works alone</span></td></tr>
-          </tbody>
-        </table>
+      <p class="eyebrow"><span class="live-dot"></span> COMPONENT DATABASE / 06 MODULES</p>
+      <h1>Hardware you can see.<br><span class="text-glow">Code you can open.</span></h1>
+      <p class="lede">Trace a signal from the infrared remote, through the Pico, to the wheels. Scroll the hardware deck, then open a test program in the software console below.</p>
+      <div class="hero-actions">
+        <a class="button" href="#hardware">Enter hardware deck <span aria-hidden="true">&darr;</span></a>
+        <a class="button secondary" href="#software">Jump to software <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <div class="component-readout" aria-label="System summary">
+        <div><strong>02</strong><span>INPUT SENSORS</span></div>
+        <div><strong>02</strong><span>DRIVE MOTORS</span></div>
+        <div><strong>04</strong><span>STATUS LIGHTS</span></div>
+        <div><strong>05</strong><span>MICROPYTHON FILES</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section hardware-section" id="hardware">
     <div class="container">
+      <div class="section-head hardware-heading">
+        <p class="eyebrow">01 / Physical layer</p>
+        <h2>Hardware deck</h2>
+        <p>Each module has one job in the rover&rsquo;s signal path. These photos show the supplied components and an early chassis assembly; functional test footage will be added after wiring and validation.</p>
+      </div>
 
-      <!-- ===== COMPONENT TEMPLATE: copy this whole <article> to add a component, then change the id, number, text, photos, and code. ===== -->
-      <article class="component" id="potentiometer">
-        <header class="component-head">
-          <span class="component-num">01</span>
-          <div>
-            <p class="eyebrow">Sensor</p>
-            <h2>Potentiometer angle sensor</h2>
+      <div class="hardware-grid">
+        <article class="hardware-card">
+          <div class="module-topline"><span>INPUT / 01</span><span class="status warn">TEST PENDING</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Remote command</p>
+            <h3>Infrared receiver</h3>
+            <p>The three-pin IR receiver listens for the handheld remote. Pico GP15 captures the pulse timings; the decoder turns a press into a button code for forward, reverse, turns, and speed adjustment.</p>
+            <p class="module-spec"><strong>Signal pin</strong><code>GP15</code><span>3V3 logic supply; verify the receiver&rsquo;s pin order before wiring</span></p>
+            <a class="text-link" href="#ir-decoder">Open IR decoder <span aria-hidden="true">&rarr;</span></a>
           </div>
-          <span class="status ok">Working</span>
-        </header>
-        <div class="split">
-          <div>
-            <h3>What it does</h3>
-            <p>A potentiometer is a knob whose resistance changes as it turns. Ours sits at the arm&rsquo;s pivot, so the arm&rsquo;s angle sets the voltage on its middle pin. The Pico&rsquo;s analog-to-digital converter (ADC) on GP26 reads that voltage as a number from 0 to 65535.</p>
-            <p>To turn the number into degrees, we recorded the reading with the arm at 0&deg; and at 90&deg; and interpolated between them:</p>
-            <p class="equation">&theta; = 90&deg; &times; (reading &minus; reading at 0&deg;) / (reading at 90&deg; &minus; reading at 0&deg;)</p>
-            <p>On our rig those two readings were 34000 and 9200. The reading goes <em>down</em> as the angle goes up, which the formula handles automatically.</p>
+          <figure class="hardware-photo">
+            <a class="zoom" href="media/rover-ir-receiver.jpg" title="Open the infrared receiver photo">
+              <img src="media/rover-ir-receiver.jpg" alt="Three-pin infrared receiver component on a wooden work surface." loading="lazy" decoding="async">
+            </a>
+            <figcaption>Test target: confirm each remote press produces a stable button code.</figcaption>
+          </figure>
+        </article>
+
+        <article class="hardware-card">
+          <div class="module-topline"><span>RANGE / 02</span><span class="status warn">TEST PENDING</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Obstacle sensing</p>
+            <h3>Ultrasonic distance sensor</h3>
+            <p>The RCWL-1601 sends an ultrasonic pulse and measures the returning echo. The Pico converts the echo time to centimeters and blocks forward motion inside the 15&nbsp;cm stop zone.</p>
+            <p class="module-spec"><strong>Trigger</strong><code>GP18</code><strong>Echo</strong><code>GP19</code><span>3V3 logic supply</span></p>
+            <a class="text-link" href="#distance-test">Open distance test <span aria-hidden="true">&rarr;</span></a>
           </div>
-          <div>
-            <h3>Wiring</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Potentiometer pin</th><th>Pico pin</th></tr></thead>
-                <tbody>
-                  <tr><td>Left</td><td><code>GND</code></td></tr>
-                  <tr><td>Right</td><td><code>3V3</code></td></tr>
-                  <tr><td>Center (wiper)</td><td><code>GP26</code>, an ADC pin</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <figure class="hardware-photo">
+            <a class="zoom" href="media/rover-ultrasonic.jpg" title="Open the ultrasonic distance sensor photo">
+              <img src="media/rover-ultrasonic.jpg" alt="RCWL-1601 ultrasonic distance sensor with its two round transducers." loading="lazy" decoding="async">
+            </a>
+            <figcaption>The two transducers send and receive the echo used to estimate distance.</figcaption>
+          </figure>
+        </article>
 
-            <h3>How we tested it</h3>
-            <p>We held the arm at &minus;60&deg;, 0&deg;, and 60&deg; and checked that the angle printed in Thonny matched each time.</p>
-
-            <details class="code">
-              <summary>code/01_potentiometer.py</summary>
-<pre><code class="language-python"># Component 01: potentiometer angle sensor
-# Streams the pendulum angle to the Thonny shell.
-# Wiring: left pin -&gt; GND, right pin -&gt; 3V3, center pin -&gt; GP26 (an ADC pin).
-from machine import ADC, Pin
-import time
-
-potentiometer = ADC(Pin(26))
-
-# Calibration: the raw readings at 0 and 90 degrees (measure these for your rig)
-theta0 = 34000
-theta90 = 9200
-
-while True:
-    pot_value = potentiometer.read_u16()  # raw reading, 0-65535
-    theta_value = 90.0*(pot_value-theta0)/(theta90-theta0)
-    print("Potentiometer value:", pot_value, "Angle:", theta_value)
-    time.sleep(0.1)</code></pre>
-            </details>
-            <a class="code-link" href="code/01_potentiometer.py">Download 01_potentiometer.py</a>
+        <article class="hardware-card">
+          <div class="module-topline"><span>CONTROL / 03</span><span class="status warn">INTEGRATION PENDING</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Compute &amp; connection</p>
+            <h3>Raspberry Pi Pico + breadboard</h3>
+            <p>The Pico runs MicroPython and coordinates the receiver, distance sensor, motor driver, and lights. The breadboard kit makes the signal connections accessible while the rover is being assembled.</p>
+            <p class="module-spec"><strong>Runtime</strong><code>MicroPython</code><span>USB powers the Pico; motor battery stays on the driver</span></p>
+            <a class="text-link" href="#rover-program">Open rover controller <span aria-hidden="true">&rarr;</span></a>
           </div>
+          <figure class="hardware-photo">
+            <a class="zoom" href="media/rover-pico-breadboard.jpg" title="Open the Raspberry Pi Pico breadboard photo">
+              <img src="media/rover-pico-breadboard.jpg" alt="Raspberry Pi Pico mounted on a course breadboard kit with USB cable attached." loading="lazy" decoding="async">
+            </a>
+            <figcaption>The Pico and breadboard kit used to prototype the control circuit.</figcaption>
+          </figure>
+        </article>
+
+        <article class="hardware-card">
+          <div class="module-topline"><span>DRIVE / 04</span><span class="status warn">TEST PENDING</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Motion system</p>
+            <h3>DRV8833 + DC gear motors</h3>
+            <p>The DRV8833 switches motor current and sets each wheel&rsquo;s direction. The two gear motors turn the wheels; reversing the left/right pair creates a turn in place.</p>
+            <p class="module-spec"><strong>Left</strong><code>GP10 / GP11</code><strong>Right</strong><code>GP12 / GP13</code></p>
+            <a class="text-link" href="#motor-test">Open motor test <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="hardware-gallery">
+            <figure class="hardware-photo">
+              <a class="zoom" href="media/rover-driver.jpg" title="Open the DRV8833 motor driver photo">
+                <img src="media/rover-driver.jpg" alt="DRV8833 dual motor driver breakout board, showing its motor and logic pins." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Dual H-bridge driver for independent left and right wheel control.</figcaption>
+            </figure>
+            <figure class="hardware-photo">
+              <a class="zoom" href="media/rover-wheel-motor.jpg" title="Open the DC gear motor and wheel photo">
+                <img src="media/rover-wheel-motor.jpg" alt="Yellow DC gear motor mounted beside a black rover wheel." loading="lazy" decoding="async">
+              </a>
+              <figcaption>One geared motor and wheel from the 2WD chassis kit.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="hardware-card">
+          <div class="module-topline"><span>FEEDBACK / 05</span><span class="status warn">TEST PENDING</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Visual indicators</p>
+            <h3>Four LEDs + resistors</h3>
+            <p>The lights make the rover&rsquo;s state visible: green for forward, blinking yellow on the turning side, solid red when stopped or reversing, and blinking red when blocked. Each external LED uses a 220&nbsp;&Omega; current-limiting resistor.</p>
+            <p class="module-spec"><strong>LED pins</strong><code>GP2&ndash;GP5</code><span>Left yellow, right yellow, red, green</span></p>
+            <a class="text-link" href="#lights-test">Open lights test <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="hardware-gallery">
+            <figure class="hardware-photo">
+              <a class="zoom" href="media/rover-leds.jpg" title="Open the color LEDs photo">
+                <img src="media/rover-leds.jpg" alt="Pack of assorted through-hole LEDs in several colors." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Four selected indicators: two yellow, one red, and one green.</figcaption>
+            </figure>
+            <figure class="hardware-photo">
+              <a class="zoom" href="media/rover-resistors.jpg" title="Open the through-hole resistors photo">
+                <img src="media/rover-resistors.jpg" alt="Strip of through-hole resistors used to limit current through the LEDs." loading="lazy" decoding="async">
+              </a>
+              <figcaption>220&nbsp;&Omega; resistors are specified for the LED connections.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="hardware-card">
+          <div class="module-topline"><span>PLATFORM / 06</span><span class="status warn">ASSEMBLY IN PROGRESS</span></div>
+          <div class="hardware-copy">
+            <p class="eyebrow">Mobile chassis</p>
+            <h3>2WD rover base</h3>
+            <p>The chassis holds the two drive motors, wheels, and caster. The build plan places the electronics near the center, with the IR receiver and ultrasonic sensor facing forward.</p>
+            <p class="module-spec"><strong>Drive</strong><code>2 wheels</code><strong>Power</strong><code>4 &times; AA</code></p>
+            <a class="text-link" href="#rover-program">See the integrated control code <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <figure class="hardware-photo">
+            <a class="zoom" href="media/rover-chassis-build.jpg" title="Open the early rover chassis assembly photo">
+              <img src="media/rover-chassis-build.jpg" alt="Early assembly of the red two-wheel rover chassis, with the motors and wheels attached." loading="lazy" decoding="async">
+            </a>
+            <figcaption>Early chassis assembly; wiring and a complete drive test are still to come.</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <aside class="hardware-note">
+        <span class="note-icon" aria-hidden="true">!</span>
+        <p><strong>Evidence note:</strong> these are component and assembly photos, not proof of completed operation. Record and add live test clips once the hardware is wired. <strong>Power safety:</strong> the AA pack goes to the driver&rsquo;s VM pin only, never to the Pico; join all grounds before testing.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="test-route" aria-label="Planned component test order">
+    <div class="container">
+      <p class="eyebrow">TEST ROUTE / ONE SUBSYSTEM AT A TIME</p>
+      <ol class="test-route-list">
+        <li><span>01</span> Motors</li>
+        <li><span>02</span> Remote codes</li>
+        <li><span>03</span> Distance</li>
+        <li><span>03B</span> Lights</li>
+        <li><span>04</span> Full rover</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="interface-bridge" aria-labelledby="bridge-title">
+    <div class="binary-rain" aria-hidden="true">01010000 01001001 01000011 01001111<br>00110001 00110000 00110000 00110001<br>10100101 01001001 01010010 00110001<br>01010100 01010010 01001001 01000111<br>00110001 00110001 01000101 01000011<br>01001000 01001111 01011111 01010010<br>01001111 01010110 01000101 01010010</div>
+    <div class="container bridge-content">
+      <p class="eyebrow">02 / Logic layer</p>
+      <h2 id="bridge-title">From wires to instructions.</h2>
+      <p>Now step inside the Pico. Open a module to inspect the exact MicroPython routine behind each hardware test.</p>
+      <a class="button" href="#software">Open the software console <span aria-hidden="true">&darr;</span></a>
+    </div>
+    <div class="bridge-scan" aria-hidden="true"></div>
+  </section>
+
+  <section class="section software-section" id="software">
+    <div class="container">
+      <div class="software-window">
+        <div class="console-titlebar">
+          <div class="console-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>PICOROVER / PYTHON RUNTIME</span>
+          <span class="console-state"><span></span> SOURCE READY</span>
         </div>
-        <h3 class="sequence-title">Step by step</h3>
-          <ol class="sequence">
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-mount.jpg" title="Open full size"><img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." loading="lazy"></a>
-              <figcaption>Stand clamped under the bench so the arm swings without hitting anything.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-gnd.jpg" title="Open full size"><img src="media/pot-wire-gnd.jpg" alt="A jumper from the potentiometer's left pin to a GND pin on the Pico board." loading="lazy"></a>
-              <figcaption>Left pin to <code>GND</code>.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-3v3.jpg" title="Open full size"><img src="media/pot-wire-3v3.jpg" alt="A jumper from the potentiometer's right pin to the 3V3 pin." loading="lazy"></a>
-              <figcaption>Right pin to <code>3V3</code>.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-signal.jpg" title="Open full size"><img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." loading="lazy"></a>
-              <figcaption>Center pin to <code>GP26</code>, where the reading is taken.</figcaption>
-            </figure></li>
-            <li>
-              <!-- VIDEO: when you have the clip, delete the .video-slot div below and use:
-                   <div class="video"><video controls playsinline preload="metadata" src="media/potentiometer.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the angle readings">
-                <div><div class="play">&#9654;</div><p><strong>Video: angle readings streaming as we move the arm</strong><br><code>media/potentiometer.mp4</code></p></div>
-              </div>
-            </li>
-          </ol>
-      </article>
-
-      <article class="component" id="led-pwm">
-        <header class="component-head">
-          <span class="component-num">02</span>
-          <div>
-            <p class="eyebrow">Output</p>
-            <h2>LED with pulse width modulation</h2>
+        <div class="console-content">
+          <div class="section-head software-heading">
+            <p class="eyebrow">03 / Software layer</p>
+            <h2>MicroPython console</h2>
+            <p>Five programs isolate a subsystem at a time, then connect the sensors and outputs in the full rover loop. Select a module to expand its source.</p>
           </div>
-          <span class="status ok">Working</span>
-        </header>
-        <div class="split">
-          <div>
-            <h3>What it does</h3>
-            <p>A pin on the Pico is either fully on or fully off, so it can&rsquo;t output &ldquo;half power&rdquo; directly. Pulse width modulation (PWM) fakes it by switching the pin on and off very fast, here 1000 times a second. The fraction of each cycle spent on, the <em>duty cycle</em>, sets the average power, so the LED looks brighter or dimmer.</p>
-            <p>Our code sweeps the duty cycle along a sine wave so the LED &ldquo;breathes.&rdquo; We use exactly the same idea in the final demo to set the fan&rsquo;s power.</p>
+
+          <div class="software-notice">
+            <strong>Before running the full rover:</strong> use <code>2_ir_codes.py</code> to read your remote&rsquo;s actual button values and replace the example <code>BTN_*</code> codes at the top of <code>4_rover.py</code>. They are placeholders, not calibrated values.
           </div>
-          <div>
-            <h3>Wiring</h3>
-            <p>An LED only conducts one way: current flows in through the long leg (the anode) and out through the short leg (the cathode).</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>LED leg</th><th>Connects to</th></tr></thead>
-                <tbody>
-                  <tr><td>Long leg (anode)</td><td><code>GP16</code></td></tr>
-                  <tr><td>Short leg (cathode)</td><td><code>GND</code></td></tr>
-                </tbody>
-              </table>
-            </div>
 
-            <h3>How we tested it</h3>
-            <p>The LED fades smoothly up and down about once every seven seconds (360 steps of 20&nbsp;ms), with no visible flicker.</p>
-
-            <details class="code">
-              <summary>code/02_led_pwm.py</summary>
-<pre><code class="language-python"># Component 02: LED brightness with pulse width modulation (PWM)
-# Makes an LED "breathe" by switching it on and off 1000 times a second.
-# Wiring: GP16 -&gt; LED long leg, LED short leg -&gt; GND (through the breadboard).
+          <div class="software-grid">
+            <details class="software-module" id="motor-test">
+              <summary>
+                <span class="module-number">01</span>
+                <span class="module-title">Motor direction test</span>
+                <span class="module-kind">MOTOR / PWM</span>
+                <span class="module-toggle">OPEN</span>
+              </summary>
+              <div class="module-description"><p>Runs each wheel forward, backward, then stops. Lift the rover so the wheels are clear before switching on the motor battery.</p><span>GP10&ndash;GP13 &middot; 1 kHz PWM</span></div>
+              <div class="code-window">
+                <div class="code-titlebar"><span>code/1_motor_test.py</span><span>MICROPYTHON / TEST 01</span></div>
+<pre><code class="language-python"># STEP 1: motor test. Each wheel spins forward, then backward, then stops.
 from machine import Pin, PWM
-import time
-import math
+from time import sleep
 
-led_pwm = PWM(Pin(16))
-led_pwm.freq(1000) # Set frequency to 1kHz to modulate brightness
+AIN1 = PWM(Pin(10)); AIN2 = PWM(Pin(11))   # left motor
+BIN1 = PWM(Pin(12)); BIN2 = PWM(Pin(13))   # right motor
+for p in (AIN1, AIN2, BIN1, BIN2):
+    p.freq(1000)
 
+def drive(in1, in2, speed):        # speed from -1.0 (back) to 1.0 (forward)
+    duty = int(abs(speed) * 65535)
+    if speed &gt;= 0:
+        in1.duty_u16(duty); in2.duty_u16(0)
+    else:
+        in1.duty_u16(0); in2.duty_u16(duty)
 
-# Smooth sine wave breathing effect
-while True:
-
-    for i in range(360):
-        # Create sine wave from 0 to 1
-        brightness = (math.sin(math.radians(i)) + 1) / 2
-        # Convert to 16-bit PWM value
-        duty = int(0.5*brightness * 65535)
-        led_pwm.duty_u16(duty)
-        time.sleep(0.02)  # 20ms for smooth effect</code></pre>
-            </details>
-            <a class="code-link" href="code/02_led_pwm.py">Download 02_led_pwm.py</a>
-          </div>
-        </div>
-        <h3 class="sequence-title">Step by step</h3>
-          <ol class="sequence">
-            <li><figure class="frame">
-              <a class="zoom" href="media/led-legs.jpg" title="Open full size"><img src="media/led-legs.jpg" alt="A red LED with its two legs labeled: the longer leg goes to the signal pin, the shorter leg to ground." loading="lazy"></a>
-              <figcaption>The long leg goes toward the signal pin, the short leg to ground. Flipped, the LED stays dark.</figcaption>
-            </figure></li>
-            <li>
-              <!-- VIDEO: <div class="video"><video controls playsinline preload="metadata" src="media/led-pwm.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the LED breathing">
-                <div><div class="play">&#9654;</div><p><strong>Video: the LED fading in and out</strong><br><code>media/led-pwm.mp4</code></p></div>
+print("left forward");  drive(AIN1, AIN2, 0.6);  sleep(2); drive(AIN1, AIN2, 0)
+print("left backward"); drive(AIN1, AIN2, -0.6); sleep(2); drive(AIN1, AIN2, 0)
+print("right forward"); drive(BIN1, BIN2, 0.6);  sleep(2); drive(BIN1, BIN2, 0)
+print("right backward");drive(BIN1, BIN2, -0.6); sleep(2); drive(BIN1, BIN2, 0)
+print("done")</code></pre>
               </div>
-            </li>
-          </ol>
-      </article>
+              <a class="download-link" href="code/1_motor_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
+            </details>
 
-      <article class="component" id="transistor">
-        <header class="component-head">
-          <span class="component-num">03</span>
-          <div>
-            <p class="eyebrow">Power</p>
-            <h2>Transistor switch</h2>
-          </div>
-          <span class="status ok">Working</span>
-        </header>
-        <div class="split">
-          <div>
-            <h3>What it does</h3>
-            <p>The motor needs far more current than a Pico pin can safely supply. A transistor is a switch the Pico can flip: a small current into its <em>base</em> lets a much larger current flow from its <em>collector</em> to its <em>emitter</em>.</p>
-            <p>We tested the idea on an LED before trusting it with the motor. Here the LED&rsquo;s power comes from the breadboard&rsquo;s power rail, and the Pico only drives the base. When the code turns <code>GP16</code> on and off, the LED blinks even though no LED current flows through that pin.</p>
-          </div>
-          <div>
-            <h3>Wiring</h3>
-            <p>TIP31C transistor in rows 1&ndash;3, with the printed letters facing you:</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Transistor pin</th><th>Connects to</th></tr></thead>
-                <tbody>
-                  <tr><td>Left: base</td><td><code>GP16</code> (the switch)</td></tr>
-                  <tr><td>Center: collector</td><td>+ rail, fed from <code>3V3</code></td></tr>
-                  <tr><td>Right: emitter</td><td>LED long leg; LED short leg to the &minus; rail (<code>GND</code>)</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="callout warn">
-              <p><strong>Only the base touches a GP pin.</strong> Once the battery is in the circuit, any other path into the Pico can destroy it.</p>
-            </div>
-
-            <h3>How we tested it</h3>
-            <p>The LED blinks once a second, driven only through the transistor.</p>
-
-            <details class="code">
-              <summary>code/03_transistor_switch.py</summary>
-<pre><code class="language-python"># Component 03: transistor switch
-# Blinks an LED whose power comes from the breadboard's power rail, not the GP pin.
-# The GP pin only drives the transistor's base, which opens and closes the circuit.
-# Wiring: GP16 -&gt; base, collector -&gt; + rail (3V3), emitter -&gt; LED long leg,
-#         LED short leg -&gt; - rail (GND).
+            <details class="software-module" id="ir-decoder">
+              <summary>
+                <span class="module-number">02</span>
+                <span class="module-title">IR button decoder</span>
+                <span class="module-kind">INPUT / IRQ</span>
+                <span class="module-toggle">OPEN</span>
+              </summary>
+              <div class="module-description"><p>Captures falling-edge timings from the IR receiver, decodes NEC-style command frames, and prints each button code for the rover configuration.</p><span>GP15 &middot; write down each remote code</span></div>
+              <div class="code-window">
+                <div class="code-titlebar"><span>code/2_ir_codes.py</span><span>MICROPYTHON / TEST 02</span></div>
+<pre><code class="language-python"># STEP 2: press remote buttons and read the code numbers printed in the Shell.
 from machine import Pin
-import time
+from time import ticks_us, ticks_diff, sleep_ms
+from array import array
 
-# Set up the LED on GP16 as an output
-led = Pin(16, Pin.OUT)
+IR_PIN = 15
+edges = array('I', [0] * 40)
+count = 0
 
-# Blink the LED continuously
+def on_fall(pin):
+    global count
+    if count &lt; 40:
+        edges[count] = ticks_us()
+        count += 1
+
+ir = Pin(IR_PIN, Pin.IN, Pin.PULL_UP)
+ir.irq(trigger=Pin.IRQ_FALLING, handler=on_fall)
+
+def decode():
+    """Return button code (0-255), 'repeat', or None."""
+    n = count
+    if n == 2 and 10000 &lt; ticks_diff(edges[1], edges[0]) &lt; 12500:
+        return 'repeat'
+    if n &lt; 34:
+        return None
+    if not 12500 &lt; ticks_diff(edges[1], edges[0]) &lt; 14500:
+        return None
+    value = 0
+    for k in range(32):
+        gap = ticks_diff(edges[k + 2], edges[k + 1])
+        if gap &gt; 1700:
+            value |= 1 &lt;&lt; k
+    cmd = (value &gt;&gt; 16) &amp; 0xFF
+    inv = (value &gt;&gt; 24) &amp; 0xFF
+    if cmd ^ inv != 0xFF:
+        return None
+    return cmd
+
+print("Press remote buttons. Write down the number for each one.")
 while True:
-    led.on()          # Turn LED on
-    time.sleep(0.5)   # Wait 0.5 seconds
-    led.off()         # Turn LED off
-    time.sleep(0.5)   # Wait 0.5 seconds</code></pre>
+    if count &gt; 0 and ticks_diff(ticks_us(), edges[count - 1]) &gt; 30000:
+        code = decode()
+        if code is not None and code != 'repeat':
+            print("button code:", code)
+        count = 0
+    sleep_ms(5)</code></pre>
+              </div>
+              <a class="download-link" href="code/2_ir_codes.py" download>Download source <span aria-hidden="true">&darr;</span></a>
             </details>
-            <a class="code-link" href="code/03_transistor_switch.py">Download 03_transistor_switch.py</a>
+
+            <details class="software-module" id="distance-test">
+              <summary>
+                <span class="module-number">03</span>
+                <span class="module-title">Ultrasonic distance test</span>
+                <span class="module-kind">SENSOR / ECHO</span>
+                <span class="module-toggle">OPEN</span>
+              </summary>
+              <div class="module-description"><p>Sends a short trigger pulse, measures the echo duration, and prints the distance in centimeters. Move a hand toward the sensor to check the reading changes.</p><span>TRIG GP18 &middot; ECHO GP19</span></div>
+              <div class="code-window">
+                <div class="code-titlebar"><span>code/3_ultrasonic_test.py</span><span>MICROPYTHON / TEST 03</span></div>
+<pre><code class="language-python"># STEP 3: distance sensor test. Move your hand toward the sensor.
+from machine import Pin, time_pulse_us
+from time import sleep_ms, sleep_us
+
+trig = Pin(18, Pin.OUT); echo = Pin(19, Pin.IN)
+
+def distance_cm():
+    trig.low(); sleep_us(5)
+    trig.high(); sleep_us(10); trig.low()
+    t = time_pulse_us(echo, 1, 30000)      # echo high time in microseconds
+    if t &lt; 0:
+        return None                        # no echo (too far or nothing there)
+    return t * 0.0343 / 2
+
+while True:
+    d = distance_cm()
+    print("no echo" if d is None else "%.1f cm" % d)
+    sleep_ms(200)</code></pre>
+              </div>
+              <a class="download-link" href="code/3_ultrasonic_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
+            </details>
+
+            <details class="software-module" id="lights-test">
+              <summary>
+                <span class="module-number">03B</span>
+                <span class="module-title">LED indicator test</span>
+                <span class="module-kind">OUTPUT / GPIO</span>
+                <span class="module-toggle">OPEN</span>
+              </summary>
+              <div class="module-description"><p>Lights each LED in sequence, then blinks all four together. Confirms orientation and pin mapping before adding status logic.</p><span>GP2&ndash;GP5 &middot; left yellow, right yellow, red, green</span></div>
+              <div class="code-window">
+                <div class="code-titlebar"><span>code/3b_lights_test.py</span><span>MICROPYTHON / TEST 03B</span></div>
+<pre><code class="language-python"># STEP 3b: light test. Each LED turns on in turn, then they all blink together.
+from machine import Pin
+from time import sleep
+
+yellow_left  = Pin(2, Pin.OUT)
+yellow_right = Pin(3, Pin.OUT)
+red          = Pin(4, Pin.OUT)
+green        = Pin(5, Pin.OUT)
+leds = [("yellow left", yellow_left), ("yellow right", yellow_right),
+        ("red", red), ("green", green)]
+
+for name, led in leds:
+    print(name)
+    led.on(); sleep(1); led.off()
+
+print("all blink")
+for i in range(5):
+    for name, led in leds: led.on()
+    sleep(0.3)
+    for name, led in leds: led.off()
+    sleep(0.3)
+print("done")</code></pre>
+              </div>
+              <a class="download-link" href="code/3b_lights_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
+            </details>
+
+            <details class="software-module software-main" id="rover-program">
+              <summary>
+                <span class="module-number">04</span>
+                <span class="module-title">Integrated rover controller</span>
+                <span class="module-kind">SYSTEM / CLOSED LOOP</span>
+                <span class="module-toggle">OPEN</span>
+              </summary>
+              <div class="module-description"><p>Combines the remote decoder, motor outputs, ultrasonic stop zone, and four status lights. The rover moves while a command repeats and stops after the hold timeout.</p><span>Replace the six example button codes before running</span></div>
+              <div class="code-window">
+                <div class="code-titlebar"><span>code/4_rover.py</span><span>MICROPYTHON / INTEGRATED PROGRAM</span></div>
+<pre><code class="language-python"># STEP 4: the full rover with lights. Hold a button to drive, let go to stop.
+# Lights: green = driving forward, yellow blinks = turning, red = stopped or reversing,
+# red blinks = something is in the way.
+# Fill in the button codes you found in step 2 (the numbers below are placeholders).
+from machine import Pin, PWM, time_pulse_us
+from time import ticks_us, ticks_ms, ticks_diff, sleep_ms, sleep_us
+from array import array
+
+# ----- EDIT THESE: codes printed by 2_ir_codes.py -----
+BTN_FORWARD = 0
+BTN_BACK    = 1
+BTN_LEFT    = 2
+BTN_RIGHT   = 3
+BTN_FASTER  = 4
+BTN_SLOWER  = 5
+# -------------------------------------------------------
+
+STOP_DISTANCE_CM = 15      # forward is blocked closer than this
+HOLD_TIMEOUT_MS = 300      # stop this long after the last signal
+speed = 0.6                # 0.3 to 1.0
+
+AIN1 = PWM(Pin(10)); AIN2 = PWM(Pin(11))   # left motor
+BIN1 = PWM(Pin(12)); BIN2 = PWM(Pin(13))   # right motor
+for p in (AIN1, AIN2, BIN1, BIN2):
+    p.freq(1000)
+
+def drive(in1, in2, s):
+    duty = int(abs(s) * 65535)
+    if s &gt;= 0:
+        in1.duty_u16(duty); in2.duty_u16(0)
+    else:
+        in1.duty_u16(0); in2.duty_u16(duty)
+
+def move(left, right):
+    drive(AIN1, AIN2, left)
+    drive(BIN1, BIN2, right)
+
+yellow_left  = Pin(2, Pin.OUT)
+yellow_right = Pin(3, Pin.OUT)
+red          = Pin(4, Pin.OUT)
+green        = Pin(5, Pin.OUT)
+
+def lights(command, blocked):
+    blink = (ticks_ms() // 250) % 2          # flips every quarter second
+    green.value(1 if command == BTN_FORWARD and not blocked else 0)
+    yellow_left.value(blink if command == BTN_LEFT else 0)
+    yellow_right.value(blink if command == BTN_RIGHT else 0)
+    if command == BTN_FORWARD and blocked:
+        red.value(blink)
+    elif command == BTN_FORWARD or command in (BTN_LEFT, BTN_RIGHT):
+        red.value(0)
+    else:
+        red.value(1)                          # stopped or reversing
+
+trig = Pin(18, Pin.OUT); echo = Pin(19, Pin.IN)
+
+def distance_cm():
+    trig.low(); sleep_us(5)
+    trig.high(); sleep_us(10); trig.low()
+    t = time_pulse_us(echo, 1, 30000)
+    if t &lt; 0:
+        return 999
+    return t * 0.0343 / 2
+
+edges = array('I', [0] * 40)
+count = 0
+
+def on_fall(pin):
+    global count
+    if count &lt; 40:
+        edges[count] = ticks_us()
+        count += 1
+
+ir = Pin(15, Pin.IN, Pin.PULL_UP)
+ir.irq(trigger=Pin.IRQ_FALLING, handler=on_fall)
+
+def decode():
+    n = count
+    if n == 2 and 10000 &lt; ticks_diff(edges[1], edges[0]) &lt; 12500:
+        return 'repeat'
+    if n &lt; 34:
+        return None
+    if not 12500 &lt; ticks_diff(edges[1], edges[0]) &lt; 14500:
+        return None
+    value = 0
+    for k in range(32):
+        if ticks_diff(edges[k + 2], edges[k + 1]) &gt; 1700:
+            value |= 1 &lt;&lt; k
+    cmd = (value &gt;&gt; 16) &amp; 0xFF
+    if cmd ^ ((value &gt;&gt; 24) &amp; 0xFF) != 0xFF:
+        return None
+    return cmd
+
+command = None             # current driving button
+last_signal = ticks_ms()
+last_dist_check = 0
+blocked = False
+
+print("Rover ready")
+while True:
+    # 1. read the remote
+    if count &gt; 0 and ticks_diff(ticks_us(), edges[count - 1]) &gt; 30000:
+        code = decode()
+        count = 0
+        now = ticks_ms()
+        if code == 'repeat':
+            last_signal = now
+        elif code is not None:
+            last_signal = now
+            if code == BTN_FASTER:
+                speed = min(1.0, speed + 0.1); print("speed", round(speed, 1))
+            elif code == BTN_SLOWER:
+                speed = max(0.3, speed - 0.1); print("speed", round(speed, 1))
+            else:
+                command = code
+
+    # 2. stop if the button was released
+    if ticks_diff(ticks_ms(), last_signal) &gt; HOLD_TIMEOUT_MS:
+        command = None
+
+    # 3. check distance 10 times a second
+    if ticks_diff(ticks_ms(), last_dist_check) &gt; 100:
+        last_dist_check = ticks_ms()
+        blocked = distance_cm() &lt; STOP_DISTANCE_CM
+
+    # 4. drive
+    if command == BTN_FORWARD and not blocked:
+        move(speed, speed)
+    elif command == BTN_BACK:
+        move(-speed, -speed)
+    elif command == BTN_LEFT:
+        move(-speed, speed)
+    elif command == BTN_RIGHT:
+        move(speed, -speed)
+    else:
+        move(0, 0)
+    lights(command, blocked)
+    sleep_ms(5)</code></pre>
+              </div>
+              <a class="download-link" href="code/4_rover.py" download>Download source <span aria-hidden="true">&darr;</span></a>
+            </details>
           </div>
         </div>
-        <h3 class="sequence-title">Step by step</h3>
-          <ol class="sequence">
-            <li><figure class="frame">
-              <a class="zoom" href="media/transistor-step1-power.jpg" title="Open full size"><img src="media/transistor-step1-power.jpg" alt="Jumpers from the Pico's 3V3 and GND pins to the breadboard's positive and negative rails." loading="lazy"></a>
-              <figcaption>Power the breadboard: <code>3V3</code> to the + rail, <code>GND</code> to the &minus; rail.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/transistor-step2-wiring.jpg" title="Open full size"><img src="media/transistor-step2-wiring.jpg" alt="The transistor plugged into the breadboard with jumpers to its three pins." loading="lazy"></a>
-              <figcaption>Base to <code>GP16</code>, collector to the + rail, emitter toward the LED.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/transistor-step3-led.jpg" title="Open full size"><img src="media/transistor-step3-led.jpg" alt="The completed circuit: the LED sits between the emitter's row and the negative rail." loading="lazy"></a>
-              <figcaption>The LED completes the circuit from the emitter to ground.</figcaption>
-            </figure></li>
-            <li>
-              <!-- VIDEO: <div class="video"><video controls playsinline preload="metadata" src="media/transistor-blink.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the transistor-switched LED blinking">
-                <div><div class="play">&#9654;</div><p><strong>Video: the LED blinking through the transistor</strong><br><code>media/transistor-blink.mp4</code></p></div>
-              </div>
-            </li>
-          </ol>
-      </article>
-
-      <article class="component" id="interface">
-        <header class="component-head">
-          <span class="component-num">04</span>
-          <div>
-            <p class="eyebrow">Interface</p>
-            <h2>Button and LED interface</h2>
-          </div>
-          <span class="status warn">Works alone</span>
-        </header>
-        <div class="split">
-          <div>
-            <h3>What it does</h3>
-            <p>Four of the kit&rsquo;s push buttons let a person steer the controller: raise or lower the target angle by 5&deg;, switch the controller on or off, and quit. Two LEDs report its state: one lights when the arm is within 5&deg; of the target, the other when the controller is on.</p>
-            <p>Each button and LED is an object (<code>ButtonClass</code> and <code>LEDClass</code>), so the main loop reads almost like the list of requirements. <code>catchPress()</code> returns <code>True</code> only on the moment a button goes down, so holding a button counts as one press.</p>
-          </div>
-          <div>
-            <h3>Wiring</h3>
-            <p>Each GP pin is jumpered to one of the kit&rsquo;s built-in buttons (K1&ndash;K4) or LED pins.</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Function</th><th>Pico pin</th></tr></thead>
-                <tbody>
-                  <tr><td>Quit button</td><td><code>GP0</code></td></tr>
-                  <tr><td>Raise target 5&deg;</td><td><code>GP1</code></td></tr>
-                  <tr><td>Lower target 5&deg;</td><td><code>GP2</code></td></tr>
-                  <tr><td>Controller on/off</td><td><code>GP3</code></td></tr>
-                  <tr><td>On-target LED</td><td><code>GP16</code></td></tr>
-                  <tr><td>Controller-on LED</td><td><code>GP17</code></td></tr>
-                  <tr><td>Potentiometer</td><td><code>GP26</code> (as in component 01)</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>How we tested it</h3>
-            <p>With the motor disconnected, we moved the arm by hand. The on-target LED lit only within 5&deg; of the target, and each button press moved the target by 5&deg; in the printed status line.</p>
-            <div class="callout">
-              <p><strong>Status:</strong> this works by itself but is not yet merged into the flight code, so in the final demo the target is still fixed at 45&deg;. See <a href="demo.html#next">next steps</a>.</p>
-            </div>
-
-            <details class="code">
-              <summary>code/04_button_interface.py</summary>
-<pre><code class="language-python"># Component 04: button and LED interface
-# Four buttons adjust and toggle a controller; two LEDs show its state.
-# Buttons: quit GP0, increase GP1, decrease GP2, controller on/off GP3 (to the kit's K1-K4).
-# LEDs: on-target GP16, controller-on GP17 (to the kit's LED pins). Pot on GP26.
-# Not yet merged into helicopter_hover.py -- see the demo page's next steps.
-import math
-from machine import ADC, Pin
-import time
-
-
-# A class to catch when buttons are pressed
-class ButtonClass:
-    """
-    A class to detect button press events on a Raspberry Pi Pico.
-    
-    This class handles button debouncing and edge detection, returning True
-    only when a button press event occurs (transition from not pressed to pressed).
-    """
-    
-    def __init__(self, pin_number):
-        """
-        Initialize the button class.
-        
-        Args:
-            pin_number (int): GPIO pin number where the button is connected
-            
-        Note:
-            Button should be wired with one side to the specified pin and 
-            the other side to 3.3V. The internal pull-down resistor is enabled.
-        """
-        self.button = Pin(pin_number, Pin.IN, Pin.PULL_DOWN)
-        
-        # Store the button value at start to detect state changes
-        self.oldbuttonstate = self.button.value() 
-
-    def catchPress(self):
-        """
-        Check if a button press event has occurred.
-        
-        This method detects the rising edge of a button press (transition from 
-        low to high) and returns True only once per press event.
-        
-        Returns:
-            bool: True if a button press was detected, False otherwise
-            
-        Note:
-            This method includes a small delay (0.01s) for basic debouncing.
-            It should be called repeatedly in a loop to monitor button state.
-        """
-        # Check if any of the buttons have flipped their state        
-        newbuttonstate = self.button.value()
-
-        if self.oldbuttonstate == 0 and newbuttonstate == 1:
-            # A button press was detected (rising edge)
-            self.oldbuttonstate = newbuttonstate
-            return True
-
-        # Update the old state for next iteration
-        self.oldbuttonstate = newbuttonstate
-        
-        # Small delay for debouncing
-        time.sleep(0.01)
-        return False
-
-
-class LEDClass:
-    def __init__(self, pin_number, initial_state=False):
-        """
-        Initialize LED class
-        pin_number: GPIO pin number for the LED
-        initial_state: True for on, False for off (default: False)
-        """
-        self.led = Pin(pin_number, Pin.OUT)
-        self.state = initial_state
-        
-        # Set initial state
-        if self.state:
-            self.led.on()
-        else:
-            self.led.off()
-    
-    def toggle(self):
-        """Toggle the LED state (on-&gt;off or off-&gt;on)"""
-        if self.state:
-            self.led.off()
-            self.state = False
-        else:
-            self.led.on()
-            self.state = True
-            
-print("Program is running")
-
-# Initialize some buttons here, for example
-quitButton = ButtonClass(pin_number=0)
-increaseButton = ButtonClass(pin_number=1)
-decreaseButton = ButtonClass(pin_number=2)
-toggleController = ButtonClass(pin_number=3)
-
-# Initialize the LEDs here, for example
-ontargetLED = LEDClass(pin_number=16)
-poweronLED = LEDClass(pin_number=17)
-
-# Initialize potentiometer
-potentiometer = ADC(Pin(26))
-
-# Set the initial state for the controller
-controllerAngle = 45   # target 45 degrees to start
-controllerOn = False            # Start with controller turned off
-
-theta0 = 34000
-theta90 = 9200
-while True:
-    # Read potentiometer and convert reading to angle
-    pot_value = potentiometer.read_u16() # Read the ADC value (0-65535)
-    theta_value = 90.0*(pot_value-theta0)/(theta90-theta0) # Modify this line to convert from a raw voltage to an angle
-
-    # Capture button pressing events 
-    quitPressed = quitButton.catchPress() 
-    increasePressed = increaseButton.catchPress()
-    decreasePressed = decreaseButton.catchPress()
-    togglePressed = toggleController.catchPress()
-
-    # Capture potentiometer input
-    currentTheta = theta_value
-    onTarget = abs(currentTheta - controllerAngle) &lt; 5 # Check whether we're within 5 degrees
-    if onTarget != ontargetLED.state:
-        ontargetLED.toggle()
-        
-    # Add/subtract 5 degrees to target if button pressed
-    if increasePressed:
-        controllerAngle += 5
-    if decreasePressed:
-        controllerAngle -= 5
-        
-    # Flip the Controller running variable if button is pressed (won't use this today)
-    if togglePressed:
-        controllerOn = not controllerOn
-        if controllerOn != poweronLED.state:
-            poweronLED.toggle()
-
-    # Power down if the quit button was pressed
-    if quitPressed == True:
-        print('Turning off...')
-        # Turn off the LED
-        break
-    
-    # After executing all of the logic for the step, print out current state
-    print(f'Controller running = {controllerOn}. Theta = {currentTheta}, Target = {controllerAngle}')        
-    time.sleep(0.1)  # Small delay</code></pre>
-            </details>
-            <a class="code-link" href="code/04_button_interface.py">Download 04_button_interface.py</a>
-          </div>
-        </div>
-        <h3 class="sequence-title">Step by step</h3>
-          <ol class="sequence">
-            <li><figure class="frame">
-              <a class="zoom" href="media/ui-led-jumper.jpg" title="Open full size"><img src="media/ui-led-jumper.jpg" alt="The Pico breadboard kit with a jumper from a GP pin to one of the kit's LED pins." loading="lazy"></a>
-              <figcaption>Wiring pattern: one jumper from a GP pin to each of the kit&rsquo;s LED pins&hellip;</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/ui-button-led.jpg" title="Open full size"><img src="media/ui-button-led.jpg" alt="The kit with two jumpers: one to a push button pin labeled K1 and one to an LED pin." loading="lazy"></a>
-              <figcaption>&hellip;and to each button pin (K1&ndash;K4).</figcaption>
-            </figure></li>
-            <li>
-              <!-- VIDEO: <div class="video"><video controls playsinline preload="metadata" src="media/button-interface.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the button interface">
-                <div><div class="play">&#9654;</div><p><strong>Video: buttons moving the target, LED lighting on target</strong><br><code>media/button-interface.mp4</code></p></div>
-              </div>
-            </li>
-          </ol>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="cards">
-        <a class="card" href="index.html">
-          <p class="eyebrow">&larr; Page 1</p>
-          <h2>Overview</h2>
-          <p>Goals, results, and how the system fits together.</p>
-        </a>
-        <a class="card" href="demo.html">
-          <p class="eyebrow">Page 3 &rarr;</p>
-          <h2>Final demo</h2>
-          <p>All four pieces working together to make the arm hover.</p>
-        </a>
       </div>
     </div>
   </section>
 
+  <section class="section next-step-section">
+    <div class="container next-step">
+      <div>
+        <p class="eyebrow">NEXT / FINAL DEMO</p>
+        <h2>Hardware first. Then the full run.</h2>
+        <p>The component photos and code are ready to document. Add results and a driving video after the rover is wired and the individual tests pass.</p>
+      </div>
+      <span class="next-step-badge">PAGE 03 / COMING SOON</span>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 Team Hover &middot; ENGR 1050 final project, University of Pennsylvania</p>
-    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a></p>
+    <p>&copy; 2026 PicoRover &middot; ENGR 1050 final project</p>
+    <p><a href="index.html">Back to overview &uarr;</a></p>
   </div>
 </footer>
 
-<!-- Syntax highlighting for code blocks. Safe to delete; the code still shows, just without colors. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
 </body>
