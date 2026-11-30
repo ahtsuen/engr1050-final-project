@@ -3,182 +3,248 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- EDIT: your project name | your group name -->
-  <title>Hover | Team Hover</title>
-  <meta name="description" content="A fan-powered arm that lifts itself to a target angle using a potentiometer, a transistor, and a Raspberry Pi Pico.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>PicoRover | ENGR 1050</title>
+  <meta name="description" content="PicoRover is a Raspberry Pi Pico-powered, infrared remote-controlled rover designed to stop before obstacles.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d1a'/%3E%3Cpath d='M7 18h18M10 14h12l3 4v5H7v-5l3-4Zm3 9v2m6-2v2' fill='none' stroke='%2345c8ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='18' r='1' fill='%2393f5ff'/%3E%3Ccircle cx='20' cy='18' r='1' fill='%2393f5ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ===== Header: the same block appears on every page. Move aria-current="page" to the link for the page you are on. ===== -->
 <header class="site-header">
   <div class="container">
-    <!-- EDIT: your group name, and two letters for the logo square -->
-    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <a class="brand" href="index.html"><span class="brand-mark">PR</span>PicoRover</a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html" aria-current="page">Overview</a>
-      <a href="components.html">Components</a>
-      <a href="demo.html">Final demo</a>
+      <span class="nav-upcoming">Components <small>SOON</small></span>
+      <span class="nav-upcoming">Final demo <small>SOON</small></span>
     </nav>
   </div>
 </header>
 
 <main>
-
-  <!-- ===== Hero: project name, one-sentence pitch, and your best photo ===== -->
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">ENGR 1050 final project &middot; Fall 2026</p>
-        <h1>Hover: a fan&#8209;powered arm that holds its own angle</h1>
-        <p class="lede">We built a one-axis &ldquo;helicopter&rdquo;: a pendulum arm with a fan on the end. A Raspberry&nbsp;Pi Pico reads the arm&rsquo;s angle from a potentiometer and throttles the fan through a transistor, so the arm lifts itself toward 45&deg; and holds there.</p>
-        <ul class="chips">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> ENGR 1050 &middot; PROJECT OVERVIEW</p>
+        <h1>Meet <span class="text-glow">PicoRover</span><br>A little rover with a safety instinct.</h1>
+        <p class="lede">A two-wheel robot controlled by an infrared remote, built around a Raspberry Pi Pico. It is designed to stop before it reaches an obstacle, adjust speed from the remote, and signal what it is doing with a set of status lights.</p>
+        <ul class="chips" aria-label="Project features">
           <li>Raspberry Pi Pico</li>
-          <li>MicroPython</li>
-          <li>Feedback control</li>
-          <li>Sensors &amp; actuators</li>
+          <li>IR remote control</li>
+          <li>Ultrasonic sensing</li>
+          <li>Adjustable speed</li>
         </ul>
         <div class="hero-actions">
-          <a class="button" href="demo.html">Watch the demo &rarr;</a>
-          <a class="button secondary" href="components.html">See the components</a>
+          <a class="button" href="#system">Explore the system <span aria-hidden="true">&rarr;</span></a>
+          <a class="button secondary" href="#status">Build status</a>
         </div>
       </div>
-      <figure class="frame">
-        <img src="media/rig.jpg" alt="The end of the white arm, with a small DC motor wrapped in yellow tape and a red two-blade propeller." width="470" height="326">
-        <figcaption>The business end: a small DC motor and propeller taped to the tip of the arm. The potentiometer at the other end of the arm, at the pivot, measures its angle.</figcaption>
+
+      <figure class="rover-visual">
+        <div class="visual-topline"><span>FIG. 01 / SYSTEM CONCEPT</span><span>PR-01</span></div>
+        <svg class="rover-diagram" viewBox="0 0 560 390" role="img" aria-labelledby="rover-title rover-desc">
+          <title id="rover-title">PicoRover system concept</title>
+          <desc id="rover-desc">A futuristic illustration of a two-wheel rover, showing its ultrasonic sensor, Pico controller, motor driver, infrared remote signal, and obstacle detection waves.</desc>
+          <defs>
+            <linearGradient id="deck" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#132b48"/>
+              <stop offset="1" stop-color="#0a1425"/>
+            </linearGradient>
+            <linearGradient id="board" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#163857"/>
+              <stop offset="1" stop-color="#0b1c31"/>
+            </linearGradient>
+            <filter id="neon-glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M28 0H0V28" fill="none" stroke="#28608a" stroke-opacity=".22" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="558" height="388" rx="18" fill="url(#grid)" opacity=".7"/>
+          <path d="M22 48V22h26M512 22h26v26M22 342v26h26M512 368h26v-26" fill="none" stroke="#45c8ff" stroke-opacity=".65" stroke-width="1.5"/>
+
+          <g class="remote-unit" transform="translate(52 142)">
+            <rect x="0" y="0" width="62" height="111" rx="17" fill="#0c1729" stroke="#315675" stroke-width="1.5"/>
+            <circle cx="31" cy="21" r="8" fill="#101f33" stroke="#45c8ff" stroke-width="1.5"/>
+            <circle cx="31" cy="21" r="3" fill="#79e3ff" filter="url(#neon-glow)"/>
+            <circle cx="21" cy="48" r="4" fill="#243f5a"/><circle cx="31" cy="48" r="4" fill="#243f5a"/><circle cx="41" cy="48" r="4" fill="#243f5a"/>
+            <circle cx="21" cy="63" r="4" fill="#243f5a"/><circle cx="31" cy="63" r="4" fill="#45c8ff"/><circle cx="41" cy="63" r="4" fill="#243f5a"/>
+            <circle cx="21" cy="78" r="4" fill="#243f5a"/><circle cx="31" cy="78" r="4" fill="#243f5a"/><circle cx="41" cy="78" r="4" fill="#243f5a"/>
+            <text x="31" y="101" text-anchor="middle" fill="#7e9ab5" font-size="8" font-family="monospace">IR LINK</text>
+          </g>
+          <path class="signal-line" d="M124 170c28-23 28 23 56 0s28 23 56 0" fill="none" stroke="#45c8ff" stroke-width="2" stroke-dasharray="5 6" filter="url(#neon-glow)"/>
+          <text x="144" y="149" fill="#7bdcff" font-size="9" font-family="monospace" letter-spacing="1">COMMAND</text>
+
+          <g class="rover-body">
+            <path d="M201 147l54-42h153l55 42v112l-55 42H255l-54-42Z" fill="url(#deck)" stroke="#45c8ff" stroke-opacity=".75" stroke-width="2"/>
+            <path d="M201 171h262M201 237h262" stroke="#2b5b7d" stroke-width="1"/>
+            <path d="M211 162h37v85h-37zM416 162h37v85h-37z" rx="8" fill="#08111f" stroke="#315675" stroke-width="1.5"/>
+            <path d="M218 174h23v60h-23zM423 174h23v60h-23z" rx="7" fill="#101d2d" stroke="#466985" stroke-width="1"/>
+            <path d="M225 183h9v42h-9zM430 183h9v42h-9z" fill="#1d3650"/>
+            <rect x="270" y="150" width="122" height="94" rx="10" fill="url(#board)" stroke="#4588af" stroke-width="1.5"/>
+            <rect x="292" y="171" width="76" height="50" rx="5" fill="#07101c" stroke="#45c8ff" stroke-opacity=".7"/>
+            <text x="330" y="191" text-anchor="middle" fill="#b9efff" font-size="12" font-family="monospace" font-weight="700">PICO</text>
+            <text x="330" y="207" text-anchor="middle" fill="#6dabc9" font-size="8" font-family="monospace">CONTROL UNIT</text>
+            <circle cx="282" cy="161" r="3" fill="#7df2b1"/><circle cx="380" cy="232" r="3" fill="#45c8ff"/>
+            <path d="M281 233h27m10 0h14m10 0h18" stroke="#4e7d9b" stroke-width="2"/>
+            <rect x="307" y="115" width="49" height="25" rx="4" fill="#0a1a2b" stroke="#72dcff"/>
+            <text x="331" y="131" text-anchor="middle" fill="#a5eaff" font-size="7" font-family="monospace">DRV8833</text>
+            <path d="M331 140v9" stroke="#63d6ff" stroke-width="1.5"/>
+            <circle cx="223" cy="145" r="4" fill="#ffd66b" filter="url(#neon-glow)"/>
+            <circle cx="441" cy="145" r="4" fill="#ff6379" filter="url(#neon-glow)"/>
+          </g>
+
+          <g class="sonar">
+            <rect x="273" y="86" width="62" height="28" rx="7" fill="#0b1c2e" stroke="#70dfff" stroke-width="1.5"/>
+            <circle cx="288" cy="100" r="7" fill="#0c1421" stroke="#9cecff" stroke-width="2"/>
+            <circle cx="320" cy="100" r="7" fill="#0c1421" stroke="#9cecff" stroke-width="2"/>
+            <path d="M283 82c-7-8-7-15 0-22M325 82c7-8 7-15 0-22" fill="none" stroke="#45c8ff" stroke-width="1.5" stroke-dasharray="3 4"/>
+          </g>
+          <path class="sonar-wave wave-one" d="M304 78c-14-12-14-23 0-35m0 35c14-12 14-23 0-35" fill="none" stroke="#45c8ff" stroke-width="1.5" opacity=".8"/>
+          <path class="sonar-wave wave-two" d="M304 69c-22-19-22-36 0-54m0 54c22-19 22-36 0-54" fill="none" stroke="#45c8ff" stroke-width="1.2" opacity=".4"/>
+          <path d="M252 91h-73" fill="none" stroke="#45c8ff" stroke-opacity=".45" stroke-dasharray="2 5"/>
+          <text x="177" y="85" fill="#86cbe3" font-size="8" font-family="monospace">DISTANCE SENSOR</text>
+
+          <g class="obstacle-marker">
+            <path d="M474 173h36v73h-36z" fill="#161523" stroke="#ff6c91" stroke-width="1.5"/>
+            <path d="M480 181h24m-24 10h24m-24 10h24m-24 10h24m-24 10h24" stroke="#ff6c91" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M467 187h-14m14 18h-14m14 18h-14" stroke="#ff6c91" stroke-width="1.5"/>
+          </g>
+          <path d="M440 197h25" stroke="#ff6c91" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="466" y="264" fill="#ff8ca5" font-size="8" font-family="monospace">15 CM STOP ZONE</text>
+
+          <text x="28" y="322" fill="#85a6bf" font-size="9" font-family="monospace" letter-spacing="1.2">IR INPUT</text>
+          <text x="228" y="322" fill="#85a6bf" font-size="9" font-family="monospace" letter-spacing="1.2">PICO CONTROL</text>
+          <text x="399" y="322" fill="#85a6bf" font-size="9" font-family="monospace" letter-spacing="1.2">DRIVE + SENSE</text>
+          <path d="M28 332h105m95 0h139m21 0h146" stroke="#284663" stroke-width="1"/>
+          <circle cx="139" cy="332" r="2" fill="#45c8ff"/><circle cx="376" cy="332" r="2" fill="#45c8ff"/>
+        </svg>
+        <figcaption><span class="status-point"></span> Concept schematic &middot; hardware integration in progress</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ===== Project summary: the rubric asks for exactly these two bullets ===== -->
-  <section class="section">
+  <section class="section" id="overview">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Overview</p>
-        <h2>Project summary</h2>
+        <p class="eyebrow">01 / Mission brief</p>
+        <h2>Small robot. Smart responses.</h2>
+        <p>Designed to make remote-controlled driving more responsive and safer around nearby obstacles.</p>
       </div>
       <ul class="summary">
         <li>
-          <p class="eyebrow">Goal</p>
-          <!-- EDIT: one or two sentences on what you set out to build -->
-          <p>Make the arm lift itself to a target angle and hover there, using a sensor reading to decide, many times a second, how hard the fan should push.</p>
+          <p class="eyebrow">The goal</p>
+          <p>Build a two-wheel rover that moves while a button is held on an infrared remote, stops when the button is released, and refuses to drive forward when an obstacle is closer than 15&nbsp;cm.</p>
         </li>
         <li>
-          <p class="eyebrow">What we achieved</p>
-          <!-- EDIT: be honest. Partial success is fine; say what works and what doesn't yet. -->
-          <p>Each part works on its own: angle sensing, PWM power control, a transistor motor switch, and a four-button interface. Together, the arm rises and hovers near a 45&deg; target under proportional control. A small steady offset remains, and the buttons are not yet wired into the flight code.</p>
+          <p class="eyebrow">Where we are</p>
+          <p>The design and staged test plan are set. We have not tested the rover on real hardware yet; driving, obstacle detection, and the light signals still need to be verified after wiring.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== System diagram: one box per stage. Add or remove <li> blocks to match your project. ===== -->
-  <section class="section">
+  <section class="section" id="system">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">System</p>
-        <h2>How the pieces connect</h2>
-        <p>The whole project is one feedback loop. The Pico goes around it about 20 times a second.</p>
+        <p class="eyebrow">02 / Signal path</p>
+        <h2>From button press to motion.</h2>
+        <p>Two sensors feed the Pico. The Pico decides what to do, then the motor driver and LEDs make that decision visible.</p>
       </div>
       <ol class="flow">
         <li>
-          <h3>Sense</h3>
-          <p>The <strong>potentiometer</strong> at the pivot turns the arm&rsquo;s angle into a voltage, which the Pico reads as a number from 0 to 65535.</p>
+          <h3>Receive</h3>
+          <p>The <strong>infrared receiver</strong> listens for the handheld remote&rsquo;s direction and speed buttons. The rover moves only while it receives a command.</p>
+          <span class="pin-tag">IR OUT &middot; GP15</span>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>The <strong>ultrasonic sensor</strong> checks the space ahead. Forward motion is blocked inside the 15&nbsp;cm safety zone.</p>
+          <span class="pin-tag">TRIG GP18 &middot; ECHO GP19</span>
         </li>
         <li>
           <h3>Decide</h3>
-          <p>The <strong>Pico</strong> converts the reading to degrees, compares it with the 45&deg; target, and picks a fan power proportional to the error.</p>
+          <p>The <strong>Raspberry Pi Pico</strong> interprets the command, applies the distance check, and sets the rover&rsquo;s response.</p>
+          <span class="pin-tag">MICROPYTHON</span>
         </li>
         <li>
-          <h3>Switch</h3>
-          <p>A <strong>transistor</strong> lets that small signal meter battery power to the motor, so the motor current never flows through the Pico.</p>
-        </li>
-        <li>
-          <h3>Act</h3>
-          <p>The <strong>motor and fan</strong> push on the arm, changing its angle.</p>
+          <h3>Drive &amp; signal</h3>
+          <p>The <strong>DRV8833</strong> drives the two motors; green signals forward, yellow marks turns, and red signals a stop or blocked path.</p>
+          <span class="pin-tag">MOTORS &middot; 4 STATUS LEDS</span>
         </li>
       </ol>
-      <p class="flow-loop">&#8635; The new angle feeds straight back into step 01.</p>
+      <p class="flow-loop"><span aria-hidden="true">&#8635;</span> New commands and distance readings keep the rover&rsquo;s response up to date.</p>
     </div>
   </section>
 
-  <!-- ===== Specs and parts list ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Hardware</p>
-        <h2>Specifications</h2>
+        <p class="eyebrow">03 / Build blueprint</p>
+        <h2>Designed around a Pico.</h2>
+        <p>The following are the project&rsquo;s planned hardware and behaviors; real-world testing is still ahead.</p>
       </div>
       <div class="split">
         <div class="table-wrap">
           <table class="spec">
             <tbody>
-              <tr><th scope="row">Controller</th><td>Raspberry Pi Pico, MicroPython</td></tr>
-              <tr><th scope="row">Angle sensor</th><td>Rotary potentiometer on GP26 (16-bit ADC reading)</td></tr>
-              <tr><th scope="row">Motor driver</th><td>TIP31C transistor, base on GP15</td></tr>
-              <tr><th scope="row">Actuator</th><td>DC motor with propeller, battery pack</td></tr>
-              <tr><th scope="row">Motor signal</th><td>PWM at 10&nbsp;kHz, 16-bit duty cycle</td></tr>
-              <tr><th scope="row">Control law</th><td>Proportional, target 45&deg;</td></tr>
-              <tr><th scope="row">Loop rate</th><td>About 20&nbsp;Hz (50&nbsp;ms per pass)</td></tr>
+              <tr><th scope="row">Controller</th><td>Raspberry Pi Pico running MicroPython</td></tr>
+              <tr><th scope="row">Drive</th><td>Two DC motors with a DRV8833 motor driver</td></tr>
+              <tr><th scope="row">Remote input</th><td>Handheld infrared remote and TSOP38238 receiver</td></tr>
+              <tr><th scope="row">Obstacle sensor</th><td>RCWL-1601 ultrasonic distance sensor</td></tr>
+              <tr><th scope="row">Safety target</th><td>Stop forward motion within 15&nbsp;cm of an obstacle</td></tr>
+              <tr><th scope="row">Status lights</th><td>Green for forward, blinking yellow on the turning side, red for stopped/reversing, blinking red when blocked</td></tr>
+              <tr><th scope="row">Power</th><td>USB for the Pico; separate 4&nbsp;&times;&nbsp;AA pack for the motors</td></tr>
             </tbody>
           </table>
         </div>
-        <div>
-          <h3 style="margin-top:0">Parts list</h3>
+        <div class="parts-panel">
+          <h3>Core hardware</h3>
           <ul class="checklist">
-            <li>Raspberry Pi Pico breadboard kit and USB cable</li>
-            <li>3D-printed arm and stand with a potentiometer at the pivot</li>
-            <li>Small DC motor with propeller</li>
-            <li>TIP31C transistor</li>
-            <li>Battery pack with alligator-clip leads</li>
-            <li>Jumper wires and a bench clamp</li>
+            <li>2WD chassis, two wheels, and caster</li>
+            <li>Raspberry Pi Pico and breadboard</li>
+            <li>DRV8833 dual motor driver</li>
+            <li>Infrared receiver and handheld remote</li>
+            <li>Ultrasonic distance sensor</li>
+            <li>Four status LEDs and current-limiting resistors</li>
+            <li>Separate motor battery pack</li>
           </ul>
+          <p class="safety-note"><strong>Power separation:</strong> the battery pack powers the motors through the driver only. The Pico, driver, and sensors share a common ground.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Links to the other two pages ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="cards">
-        <a class="card" href="components.html">
-          <p class="eyebrow">Page 2</p>
-          <h2>Components</h2>
-          <p>The four parts we tested one at a time before building the full system, each with its wiring, code, and evidence that it works.</p>
-          <span class="go">See the components &rarr;</span>
-        </a>
-        <a class="card" href="demo.html">
-          <p class="eyebrow">Page 3</p>
-          <h2>Final demo</h2>
-          <p>The hover test: what the system does, how we built it, the simulation that guided it, and what is still left to fix.</p>
-          <span class="go">Watch the demo &rarr;</span>
-        </a>
+  <section class="section" id="status">
+    <div class="container status-panel">
+      <div>
+        <p class="eyebrow">04 / Current phase</p>
+        <h2>Next stop: hardware validation.</h2>
+        <p>The rover is still in the hardwiring phase. Once the connections are in place, we&rsquo;ll test each subsystem before filming the full drive-and-stop demo.</p>
+      </div>
+      <ol class="roadmap">
+        <li><span>01</span> Wire the motors, sensors, and LEDs</li>
+        <li><span>02</span> Test each part independently</li>
+        <li><span>03</span> Verify remote driving and obstacle stop</li>
+        <li><span>04</span> Add real component results and demo footage</li>
+      </ol>
+      <div class="upcoming-links" aria-label="Upcoming project pages">
+        <span>Components page <small>UP NEXT</small></span>
+        <span>Final demo <small>AFTER TESTING</small></span>
       </div>
     </div>
   </section>
-
-  <!-- ===== Team. You can list a group name only; nothing on this site has to identify you. ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Team</p>
-        <h2>Team Hover</h2>
-        <p>We are a group of first-year engineering students in ENGR 1050, Introduction to Scientific Computing, at the University of Pennsylvania. We have chosen to list our group name only.</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 Team Hover &middot; ENGR 1050 final project, University of Pennsylvania</p>
-    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a></p>
+    <p>&copy; 2026 PicoRover &middot; ENGR 1050 final project</p>
+    <p>Built around the Raspberry Pi Pico</p>
   </div>
 </footer>
 
