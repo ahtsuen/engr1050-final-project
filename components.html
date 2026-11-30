@@ -19,7 +19,7 @@
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html">Overview</a>
       <a href="components.html" aria-current="page">Components</a>
-      <span class="nav-upcoming">Final demo <small>SOON</small></span>
+      <a href="demo.html">Final demo</a>
     </nav>
   </div>
 </header>
@@ -48,12 +48,12 @@
       <div class="section-head hardware-heading">
         <p class="eyebrow">01 / Physical layer</p>
         <h2>Hardware deck</h2>
-        <p>Each module has one job in the rover&rsquo;s signal path. These photos show the supplied components and an early chassis assembly; functional test footage will be added after wiring and validation.</p>
+        <p>Each module has one job in the rover&rsquo;s signal path. The custom mount, staged wiring, and bench tests are documented on the <a href="demo.html">Final Demo page</a>; subsystem checks are complete, while full rover integration remains to be demonstrated.</p>
       </div>
 
       <div class="hardware-grid">
         <article class="hardware-card">
-          <div class="module-topline"><span>INPUT / 01</span><span class="status warn">TEST PENDING</span></div>
+          <div class="module-topline"><span>INPUT / 01</span><span class="status ok">BUTTON TEST PASSED</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Remote command</p>
             <h3>Infrared receiver</h3>
@@ -65,12 +65,12 @@
             <a class="zoom" href="media/rover-ir-receiver.jpg" title="Open the infrared receiver photo">
               <img src="media/rover-ir-receiver.jpg" alt="Three-pin infrared receiver component on a wooden work surface." loading="lazy" decoding="async">
             </a>
-            <figcaption>Test target: confirm each remote press produces a stable button code.</figcaption>
+            <figcaption>IR button input and blinking feedback are shown in the Final Demo.</figcaption>
           </figure>
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>RANGE / 02</span><span class="status warn">TEST PENDING</span></div>
+          <div class="module-topline"><span>RANGE / 02</span><span class="status warn">TEST NOT SHOWN</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Obstacle sensing</p>
             <h3>Ultrasonic distance sensor</h3>
@@ -87,7 +87,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>CONTROL / 03</span><span class="status warn">INTEGRATION PENDING</span></div>
+          <div class="module-topline"><span>CONTROL / 03</span><span class="status warn">FULL-SYSTEM TEST PENDING</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Compute &amp; connection</p>
             <h3>Raspberry Pi Pico + breadboard</h3>
@@ -104,7 +104,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>DRIVE / 04</span><span class="status warn">TEST PENDING</span></div>
+          <div class="module-topline"><span>DRIVE / 04</span><span class="status ok">DIRECTION TEST PASSED</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Motion system</p>
             <h3>DRV8833 + DC gear motors</h3>
@@ -129,7 +129,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>FEEDBACK / 05</span><span class="status warn">TEST PENDING</span></div>
+          <div class="module-topline"><span>FEEDBACK / 05</span><span class="status ok">BLINK TEST PASSED</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Visual indicators</p>
             <h3>Four LEDs + resistors</h3>
@@ -154,39 +154,39 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>PLATFORM / 06</span><span class="status warn">ASSEMBLY IN PROGRESS</span></div>
+          <div class="module-topline"><span>PLATFORM / 06</span><span class="status ok">CUSTOM MOUNT PRINTED</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Mobile chassis</p>
             <h3>2WD rover base</h3>
-            <p>The chassis holds the two drive motors, wheels, and caster. The build plan places the electronics near the center, with the IR receiver and ultrasonic sensor facing forward.</p>
+            <p>The original platform did not leave enough room for the Raspberry Pi Pico board. We redesigned and 3D-printed a custom mount to fit the electronics onto the rover.</p>
             <p class="module-spec"><strong>Drive</strong><code>2 wheels</code><strong>Power</strong><code>4 &times; AA</code></p>
             <a class="text-link" href="#rover-program">See the integrated control code <span aria-hidden="true">&rarr;</span></a>
           </div>
           <figure class="hardware-photo">
-            <a class="zoom" href="media/rover-chassis-build.jpg" title="Open the early rover chassis assembly photo">
-              <img src="media/rover-chassis-build.jpg" alt="Early assembly of the red two-wheel rover chassis, with the motors and wheels attached." loading="lazy" decoding="async">
+            <a class="zoom" href="media/demo-final-build.jpg" title="Open the assembled rover and custom mount photo">
+              <img src="media/demo-final-build.jpg" alt="PicoRover assembled with its electronics and custom-printed mount on the rover platform." loading="lazy" decoding="async">
             </a>
-            <figcaption>Early chassis assembly; wiring and a complete drive test are still to come.</figcaption>
+            <figcaption>Rover platform adapted with a custom-printed electronics mount.</figcaption>
           </figure>
         </article>
       </div>
 
       <aside class="hardware-note">
         <span class="note-icon" aria-hidden="true">!</span>
-        <p><strong>Evidence note:</strong> these are component and assembly photos, not proof of completed operation. Record and add live test clips once the hardware is wired. <strong>Power safety:</strong> the AA pack goes to the driver&rsquo;s VM pin only, never to the Pico; join all grounds before testing.</p>
+        <p><strong>Evidence note:</strong> LED blink, IR button-feedback, and motor direction tests are shown on the <a href="demo.html#tests">Final Demo page</a>. Ultrasonic obstacle-stop and full integrated driving are not demonstrated in the supplied footage. <strong>Power safety:</strong> keep the motor battery on the driver&rsquo;s VM input, never on a Pico pin.</p>
       </aside>
     </div>
   </section>
 
-  <section class="test-route" aria-label="Planned component test order">
+  <section class="test-route" aria-label="Component validation status">
     <div class="container">
-      <p class="eyebrow">TEST ROUTE / ONE SUBSYSTEM AT A TIME</p>
+      <p class="eyebrow">VALIDATION / SUBSYSTEM BY SUBSYSTEM</p>
       <ol class="test-route-list">
-        <li><span>01</span> Motors</li>
-        <li><span>02</span> Remote codes</li>
-        <li><span>03</span> Distance</li>
-        <li><span>03B</span> Lights</li>
-        <li><span>04</span> Full rover</li>
+        <li><span>01</span> Motors: passed</li>
+        <li><span>02</span> IR input: passed</li>
+        <li><span>03</span> Distance: not shown</li>
+        <li><span>03B</span> LEDs: passed</li>
+        <li><span>04</span> Full rover: pending</li>
       </ol>
     </div>
   </section>

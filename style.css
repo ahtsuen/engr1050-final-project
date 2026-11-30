@@ -1262,3 +1262,130 @@ th { color: #93abc1; background: #0e1a2a; }
   .software-main .code-window pre { max-height: 480px; }
   .next-step { align-items: flex-start; flex-direction: column; padding: 22px; }
 }
+
+/* =====================================================================
+   Final demo: mount, wiring stages, and subsystem evidence
+   ===================================================================== */
+.final-demo-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 18%, rgba(12, 107, 158, .22), transparent 34rem),
+    linear-gradient(180deg, rgba(6, 11, 20, .08), rgba(6, 11, 20, .8));
+}
+.final-demo-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(69, 200, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(69, 200, 255, .035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(90deg, transparent, #000 62%, transparent);
+  content: "";
+}
+.final-demo-hero h1 { max-width: 15ch; font-size: clamp(2.8rem, 7vw, 5.2rem); }
+.final-demo-hero .lede { max-width: 66ch; }
+.demo-readout { max-width: 900px; }
+.demo-section-head { max-width: 76ch; }
+.demo-section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.demo-section-head > p:last-child { color: #a4b8cb; }
+.mount-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 30px; align-items: start; }
+.mount-copy { min-width: 0; }
+.mount-copy > p { color: #a4b8cb; }
+.demo-callout {
+  margin-bottom: 20px;
+  padding: 19px 21px;
+  border: 1px solid rgba(69, 200, 255, .25);
+  border-left: 3px solid #45c8ff;
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(13, 36, 55, .82), rgba(8, 18, 30, .88));
+  box-shadow: 0 0 28px rgba(37, 166, 255, .06);
+}
+.demo-index { display: block; color: #71d7ff; font: 600 .65rem var(--font-mono); letter-spacing: .12em; }
+.demo-callout p { margin: 11px 0 0; color: #a9bfd1; font-size: .9rem; }
+.demo-callout strong { color: #e2f6ff; }
+.mount-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.demo-figure {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #203f57;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(12, 26, 42, .94), rgba(6, 13, 23, .98));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+}
+.demo-figure .zoom { display: block; overflow: hidden; border-radius: 8px; }
+.demo-figure img, .demo-figure video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: #050a12;
+  object-fit: contain;
+  transition: transform .35s ease, filter .35s ease;
+}
+.demo-figure .zoom:hover img { transform: scale(1.025); filter: saturate(1.08); }
+.demo-figure figcaption { margin: 9px 3px 2px; color: #8da6bb; font-size: .73rem; line-height: 1.45; }
+.mount-gallery .demo-figure:first-child img { object-fit: contain; }
+.demo-wiring-section { background: linear-gradient(180deg, rgba(8, 17, 29, .48), rgba(6, 11, 20, .05)); }
+.demo-step {
+  display: grid;
+  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.7fr);
+  gap: 24px;
+  align-items: start;
+  padding: 26px 0;
+}
+.demo-step + .demo-step { border-top: 1px solid rgba(69, 200, 255, .15); }
+.demo-step-copy { padding-top: 6px; }
+.demo-step-copy h3 { margin: 10px 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
+.demo-step-copy p { margin: 0; color: #9eb3c7; font-size: .9rem; }
+.demo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.demo-gallery-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.demo-gallery-single { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+.demo-gallery-three .demo-figure img { aspect-ratio: 1 / 1; object-fit: contain; }
+.demo-bridge { min-height: 370px; }
+.demo-bridge .bridge-content h2 { max-width: 16ch; }
+.demo-test-section { background: radial-gradient(ellipse at 50% 0%, rgba(12, 70, 105, .13), transparent 45rem); }
+.demo-test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.demo-test-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #1d3b55;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(13, 27, 45, .96), rgba(7, 14, 24, .98));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+}
+.demo-test-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.demo-test-heading h3 { margin: 6px 0 0; font-size: 1.13rem; }
+.demo-test-heading .status { flex: 0 0 auto; margin-top: 2px; padding: 4px 8px; font-size: .62rem; }
+.demo-test-card > p { min-height: 4.5em; margin: 13px 0; color: #a3b7c9; font-size: .84rem; }
+.demo-video video { aspect-ratio: 16 / 9; object-fit: contain; }
+.demo-reveal { opacity: 1; transform: none; }
+.demo-reveal-ready .demo-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+}
+.demo-reveal-ready .demo-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .mount-layout { grid-template-columns: minmax(0, 1fr); }
+  .mount-gallery { max-width: 740px; }
+  .demo-test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-test-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .demo-step { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .demo-gallery-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-gallery-three .demo-figure:last-child { grid-column: 1 / -1; }
+  .demo-gallery-three .demo-figure:last-child img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  .final-demo-hero h1 { font-size: clamp(2.45rem, 12vw, 3.5rem); }
+  .mount-gallery, .demo-gallery, .demo-test-grid { grid-template-columns: minmax(0, 1fr); }
+  .demo-gallery-three .demo-figure:last-child, .demo-test-card:last-child { grid-column: auto; }
+  .demo-gallery-three .demo-figure img, .demo-gallery-three .demo-figure:last-child img { aspect-ratio: 4 / 3; }
+  .demo-test-card { padding: 14px; }
+  .demo-test-card > p { min-height: 0; }
+}
