@@ -29,7 +29,7 @@
     <div class="container">
       <p class="eyebrow"><span class="live-dot"></span> ENGR 1050 / FINAL PROJECT</p>
       <h1>PicoRover:<br><span class="text-glow">Design, Assembly &amp; Testing</span></h1>
-      <p class="lede">The original chassis did not provide sufficient room for the Raspberry Pi Pico. We designed and 3D-printed a custom electronics mount, completed the wiring in three stages, and tested the LED, infrared, and motor subsystems.</p>
+      <p class="lede">PicoRover is designed to respond to held direction and speed commands from an infrared remote, use ultrasonic distance data to block forward motion within a 15&nbsp;cm safety zone, and signal its state with LEDs. This demo documents the custom mount, three-stage wiring build, and LED, infrared-input, and motor-direction tests.</p>
       <div class="hero-actions">
         <a class="button" href="#mount">Explore the design <span aria-hidden="true">&darr;</span></a>
         <a class="button secondary" href="#tests">View test results</a>
@@ -91,7 +91,7 @@
           <h3>Motor driver and drive-motor connections.</h3>
           <p>The first stage connected the DC motors to the DRV8833 motor driver, establishing the rover&rsquo;s drive circuit before the remaining signals were added.</p>
         </div>
-        <div class="demo-gallery demo-gallery-three">
+        <div class="demo-gallery">
           <figure class="demo-figure">
             <a class="zoom" href="media/demo-motor-wiring.jpg" title="Open stage one motor wiring">
               <img src="media/demo-motor-wiring.jpg" alt="Overview of the first motor wiring stage on the PicoRover breadboard." loading="lazy" decoding="async">
@@ -103,12 +103,6 @@
               <img src="media/demo-motor-wiring-closeup-1.jpg" alt="Close-up of the motor driver and connected leads during stage one." loading="lazy" decoding="async">
             </a>
             <figcaption>Close view of the driver connections.</figcaption>
-          </figure>
-          <figure class="demo-figure">
-            <a class="zoom" href="media/demo-motor-wiring-closeup-2.jpg" title="Open the second motor wiring close-up">
-              <img src="media/demo-motor-wiring-closeup-2.jpg" alt="Second close-up angle of the motor wiring stage." loading="lazy" decoding="async">
-            </a>
-            <figcaption>Second angle of the motor wiring.</figcaption>
           </figure>
         </div>
       </article>

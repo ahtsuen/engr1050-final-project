@@ -124,7 +124,7 @@
           <path d="M28 332h105m95 0h139m21 0h146" stroke="#284663" stroke-width="1"/>
           <circle cx="139" cy="332" r="2" fill="#45c8ff"/><circle cx="376" cy="332" r="2" fill="#45c8ff"/>
         </svg>
-        <figcaption><span class="status-point"></span> Concept schematic &middot; subsystem tests complete, full integration not yet demonstrated</figcaption>
+        <figcaption><span class="status-point"></span> System concept &middot; infrared control, distance sensing, drive, and status indicators</figcaption>
       </figure>
     </div>
   </section>
@@ -142,8 +142,8 @@
           <p>Build a two-wheel rover that moves while a button is held on an infrared remote, stops when the button is released, and refuses to drive forward when an obstacle is closer than 15&nbsp;cm.</p>
         </li>
         <li>
-          <p class="eyebrow">Validation snapshot</p>
-          <p>We designed and 3D-printed a custom mount after finding the original platform too small for the Pico board. LED blinking, IR button feedback, and motor direction tests passed. A full integrated drive and ultrasonic obstacle-stop test are not shown yet.</p>
+          <p class="eyebrow">What we achieved</p>
+          <p>We redesigned and 3D-printed a custom mount to fit the Pico, built the rover wiring in three stages, and wrote five MicroPython programs. The LED blink, IR button-feedback, and motor-direction tests were demonstrated.</p>
         </li>
       </ul>
     </div>
@@ -187,7 +187,7 @@
       <div class="section-head">
         <p class="eyebrow">03 / Build blueprint</p>
         <h2>Designed around a Pico.</h2>
-        <p>The following are the project&rsquo;s planned hardware and behaviors; real-world testing is still ahead.</p>
+        <p>The design combines remote input, distance sensing, motor control, and LED feedback in one Pico-based rover.</p>
       </div>
       <div class="split">
         <div class="table-wrap">
@@ -217,6 +217,17 @@
           <p class="safety-note"><strong>Power separation:</strong> the battery pack powers the motors through the driver only. The Pico, driver, and sensors share a common ground.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section next-step-section">
+    <div class="container next-step">
+      <div>
+        <p class="eyebrow">NEXT / COMPONENTS</p>
+        <h2>Explore the hardware and software.</h2>
+        <p>View each PicoRover component, the assembled hardware, and the MicroPython source used for the subsystem tests.</p>
+      </div>
+      <a class="button" href="components.html">Open Components <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 

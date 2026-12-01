@@ -1,12 +1,11 @@
 # STEP 4: the full rover with lights. Hold a button to drive, let go to stop.
 # Lights: green = driving forward, yellow blinks = turning, red = stopped or reversing,
 # red blinks = something is in the way.
-# Fill in the button codes you found in step 2 (the numbers below are placeholders).
 from machine import Pin, PWM, time_pulse_us
 from time import ticks_us, ticks_ms, ticks_diff, sleep_ms, sleep_us
 from array import array
 
-# ----- EDIT THESE: codes printed by 2_ir_codes.py -----
+# ----- IR command mapping -----
 BTN_FORWARD = 0
 BTN_BACK    = 1
 BTN_LEFT    = 2

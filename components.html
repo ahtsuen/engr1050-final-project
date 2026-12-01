@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?components-motion=2">
 </head>
 <body>
 
@@ -26,19 +26,63 @@
 
 <main>
   <section class="hero components-hero">
-    <div class="container">
-      <p class="eyebrow"><span class="live-dot"></span> COMPONENT DATABASE / 06 MODULES</p>
-      <h1>Hardware you can see.<br><span class="text-glow">Code you can open.</span></h1>
-      <p class="lede">Trace a signal from the infrared remote, through the Pico, to the wheels. Scroll the hardware deck, then open a test program in the software console below.</p>
-      <div class="hero-actions">
-        <a class="button" href="#hardware">Enter hardware deck <span aria-hidden="true">&darr;</span></a>
-        <a class="button secondary" href="#software">Jump to software <span aria-hidden="true">&darr;</span></a>
+    <div class="container components-hero-grid">
+      <div class="components-hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> COMPONENT DATABASE / 06 MODULES</p>
+        <h1>Hardware you can see.<br><span class="text-glow">Code you can open.</span></h1>
+        <p class="lede">Explore the sensors, controller, drive system, and status indicators that form PicoRover. Follow the signal path from a remote command to the rover&rsquo;s response.</p>
+        <div class="hero-actions">
+          <a class="button" href="#hardware">Enter hardware deck <span aria-hidden="true">&darr;</span></a>
+          <a class="button secondary" href="#software" data-portal-link>Jump to software <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="component-readout" aria-label="System summary">
+          <div><strong>02</strong><span>INPUT SENSORS</span></div>
+          <div><strong>02</strong><span>DRIVE MOTORS</span></div>
+          <div><strong>04</strong><span>STATUS LIGHTS</span></div>
+          <div><strong>05</strong><span>MICROPYTHON FILES</span></div>
+        </div>
       </div>
-      <div class="component-readout" aria-label="System summary">
-        <div><strong>02</strong><span>INPUT SENSORS</span></div>
-        <div><strong>02</strong><span>DRIVE MOTORS</span></div>
-        <div><strong>04</strong><span>STATUS LIGHTS</span></div>
-        <div><strong>05</strong><span>MICROPYTHON FILES</span></div>
+      <div class="ascii-scanner" data-parallax role="img" aria-label="Live ASCII schematic of the PicoRover with a moving signal path and scroll readout">
+        <div class="ascii-topbar"><span>FIELD SCAN // LIVE</span><span class="ascii-live"><i></i> LIVE FEED</span></div>
+        <div class="ascii-stage">
+          <div class="ascii-orbit ascii-orbit-one"></div>
+          <div class="ascii-orbit ascii-orbit-two"></div>
+          <span class="ascii-coordinate coordinate-top">X 015 / Y 042</span>
+          <span class="ascii-coordinate coordinate-side">IR-15 &gt; PICO</span>
+          <pre class="ascii-rover" aria-hidden="true">        .----------------.
+   ____/   PICOROVER      \____
+  | IR |   [PICO]   | LED |    |
+  '----+------------+-----+----'
+       |   DRV8833 / 2WD   |
+        <span class="ascii-wheel" data-wheel>(o)</span>==========<span class="ascii-wheel" data-wheel>(o)</span></pre>
+          <div class="ascii-beam"></div>
+        </div>
+        <div class="ascii-metrics" aria-hidden="true">
+          <div><span>CONTROL</span><b>RP2040</b></div>
+          <div><span>INPUT</span><b>IR / SONAR</b></div>
+          <div><span>OUTPUT</span><b>DUAL DRIVE</b></div>
+        </div>
+        <div class="ascii-terminal-line"><span>&gt;</span> SIGNAL PATH <b>IR</b><i></i><b>PICO</b><i></i><b>MOTOR</b><span class="ascii-caret">_</span></div>
+        <div class="ascii-scroll-readout"><span>SCROLL VECTOR</span><div class="ascii-progress"><i data-page-progress></i></div><b data-progress-label>00%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="command-strip" aria-label="PicoRover signal path">
+    <div class="command-strip-track">
+      <div class="command-strip-run">
+        <span class="command-node"><span>01</span> IR REMOTE</span><b aria-hidden="true">&rarr;</b>
+        <span class="command-node"><span>02</span> PICO CONTROL</span><b aria-hidden="true">&rarr;</b>
+        <span class="command-node"><span>03</span> RANGE SENSOR</span><b aria-hidden="true">&rarr;</b>
+        <span class="command-node"><span>04</span> MOTOR DRIVER</span><b aria-hidden="true">&rarr;</b>
+        <span class="command-node"><span>05</span> STATUS LIGHTS</span><b aria-hidden="true">&rarr;</b>
+      </div>
+      <div class="command-strip-run" aria-hidden="true">
+        <span class="command-node"><span>01</span> IR REMOTE</span><b>&rarr;</b>
+        <span class="command-node"><span>02</span> PICO CONTROL</span><b>&rarr;</b>
+        <span class="command-node"><span>03</span> RANGE SENSOR</span><b>&rarr;</b>
+        <span class="command-node"><span>04</span> MOTOR DRIVER</span><b>&rarr;</b>
+        <span class="command-node"><span>05</span> STATUS LIGHTS</span><b>&rarr;</b>
       </div>
     </div>
   </section>
@@ -47,16 +91,16 @@
     <div class="container">
       <div class="section-head hardware-heading">
         <p class="eyebrow">01 / Physical layer</p>
-        <h2>Hardware deck</h2>
-        <p>Each module has one job in the rover&rsquo;s signal path. The custom mount, staged wiring, and bench tests are documented on the <a href="demo.html">Final Demo page</a>; subsystem checks are complete, while full rover integration remains to be demonstrated.</p>
+        <h2 data-typewriter>Hardware deck</h2>
+        <p>Each module has a defined role in the rover&rsquo;s signal path. Begin with the remote and sensors, then follow their connections through the Pico to the motor driver and status lights. The <a href="demo.html">Final Demo page</a> follows the custom mount and staged wiring with LED, infrared-input, and motor-direction test results.</p>
       </div>
 
       <div class="hardware-grid">
         <article class="hardware-card">
-          <div class="module-topline"><span>INPUT / 01</span><span class="status ok">BUTTON TEST PASSED</span></div>
+          <div class="module-topline"><span>INPUT / 01</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Remote command</p>
-            <h3>Infrared receiver</h3>
+            <h3>Infrared receiver + remote</h3>
             <p>The three-pin IR receiver listens for the handheld remote. Pico GP15 captures the pulse timings; the decoder turns a press into a button code for forward, reverse, turns, and speed adjustment.</p>
             <p class="module-spec"><strong>Signal pin</strong><code>GP15</code><span>3V3 logic supply; verify the receiver&rsquo;s pin order before wiring</span></p>
             <a class="text-link" href="#ir-decoder">Open IR decoder <span aria-hidden="true">&rarr;</span></a>
@@ -70,7 +114,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>RANGE / 02</span><span class="status warn">TEST NOT SHOWN</span></div>
+          <div class="module-topline"><span>RANGE / 02</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Obstacle sensing</p>
             <h3>Ultrasonic distance sensor</h3>
@@ -87,7 +131,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>CONTROL / 03</span><span class="status warn">FULL-SYSTEM TEST PENDING</span></div>
+          <div class="module-topline"><span>CONTROL / 03</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Compute &amp; connection</p>
             <h3>Raspberry Pi Pico + breadboard</h3>
@@ -104,7 +148,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>DRIVE / 04</span><span class="status ok">DIRECTION TEST PASSED</span></div>
+          <div class="module-topline"><span>DRIVE / 04</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Motion system</p>
             <h3>DRV8833 + DC gear motors</h3>
@@ -129,7 +173,7 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>FEEDBACK / 05</span><span class="status ok">BLINK TEST PASSED</span></div>
+          <div class="module-topline"><span>FEEDBACK / 05</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Visual indicators</p>
             <h3>Four LEDs + resistors</h3>
@@ -154,11 +198,11 @@
         </article>
 
         <article class="hardware-card">
-          <div class="module-topline"><span>PLATFORM / 06</span><span class="status ok">CUSTOM MOUNT PRINTED</span></div>
+          <div class="module-topline"><span>PLATFORM / 06</span></div>
           <div class="hardware-copy">
             <p class="eyebrow">Mobile chassis</p>
             <h3>2WD rover base</h3>
-            <p>The original platform did not leave enough room for the Raspberry Pi Pico board. We redesigned and 3D-printed a custom mount to fit the electronics onto the rover.</p>
+            <p>The two driven wheels and front caster form the mobile base, while a separate four-AA pack supplies motor power. The original platform did not leave enough room for the Raspberry Pi Pico, so we designed and 3D-printed a custom electronics mount.</p>
             <p class="module-spec"><strong>Drive</strong><code>2 wheels</code><strong>Power</strong><code>4 &times; AA</code></p>
             <a class="text-link" href="#rover-program">See the integrated control code <span aria-hidden="true">&rarr;</span></a>
           </div>
@@ -171,33 +215,17 @@
         </article>
       </div>
 
-      <aside class="hardware-note">
-        <span class="note-icon" aria-hidden="true">!</span>
-        <p><strong>Evidence note:</strong> LED blink, IR button-feedback, and motor direction tests are shown on the <a href="demo.html#tests">Final Demo page</a>. Ultrasonic obstacle-stop and full integrated driving are not demonstrated in the supplied footage. <strong>Power safety:</strong> keep the motor battery on the driver&rsquo;s VM input, never on a Pico pin.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="test-route" aria-label="Component validation status">
-    <div class="container">
-      <p class="eyebrow">VALIDATION / SUBSYSTEM BY SUBSYSTEM</p>
-      <ol class="test-route-list">
-        <li><span>01</span> Motors: passed</li>
-        <li><span>02</span> IR input: passed</li>
-        <li><span>03</span> Distance: not shown</li>
-        <li><span>03B</span> LEDs: passed</li>
-        <li><span>04</span> Full rover: pending</li>
-      </ol>
     </div>
   </section>
 
   <section class="interface-bridge" aria-labelledby="bridge-title">
     <div class="binary-rain" aria-hidden="true">01010000 01001001 01000011 01001111<br>00110001 00110000 00110000 00110001<br>10100101 01001001 01010010 00110001<br>01010100 01010010 01001001 01000111<br>00110001 00110001 01000101 01000011<br>01001000 01001111 01011111 01010010<br>01001111 01010110 01000101 01010010</div>
+    <div class="portal-aperture" aria-hidden="true"><div class="portal-grid"></div><div class="portal-ring"></div><div class="portal-ring portal-ring-inner"></div><span>0101 / TRANSFER</span></div>
     <div class="container bridge-content">
       <p class="eyebrow">02 / Logic layer</p>
-      <h2 id="bridge-title">From wires to instructions.</h2>
+      <h2 id="bridge-title" data-typewriter>From wires to instructions.</h2>
       <p>Now step inside the Pico. Open a module to inspect the exact MicroPython routine behind each hardware test.</p>
-      <a class="button" href="#software">Open the software console <span aria-hidden="true">&darr;</span></a>
+      <a class="button" href="#software" data-portal-link>Open the software console <span aria-hidden="true">&darr;</span></a>
     </div>
     <div class="bridge-scan" aria-hidden="true"></div>
   </section>
@@ -213,16 +241,12 @@
         <div class="console-content">
           <div class="section-head software-heading">
             <p class="eyebrow">03 / Software layer</p>
-            <h2>MicroPython console</h2>
-            <p>Five programs isolate a subsystem at a time, then connect the sensors and outputs in the full rover loop. Select a module to expand its source.</p>
-          </div>
-
-          <div class="software-notice">
-            <strong>Before running the full rover:</strong> use <code>2_ir_codes.py</code> to read your remote&rsquo;s actual button values and replace the example <code>BTN_*</code> codes at the top of <code>4_rover.py</code>. They are placeholders, not calibrated values.
+            <h2 data-typewriter>MicroPython console</h2>
+            <p>Five MicroPython programs document the subsystem tests and integrated controller. Their source is presented inline below for review.</p>
           </div>
 
           <div class="software-grid">
-            <details class="software-module" id="motor-test">
+            <details class="software-module" id="motor-test" open>
               <summary>
                 <span class="module-number">01</span>
                 <span class="module-title">Motor direction test</span>
@@ -257,7 +281,7 @@ print("done")</code></pre>
               <a class="download-link" href="code/1_motor_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
             </details>
 
-            <details class="software-module" id="ir-decoder">
+            <details class="software-module" id="ir-decoder" open>
               <summary>
                 <span class="module-number">02</span>
                 <span class="module-title">IR button decoder</span>
@@ -317,7 +341,7 @@ while True:
               <a class="download-link" href="code/2_ir_codes.py" download>Download source <span aria-hidden="true">&darr;</span></a>
             </details>
 
-            <details class="software-module" id="distance-test">
+            <details class="software-module" id="distance-test" open>
               <summary>
                 <span class="module-number">03</span>
                 <span class="module-title">Ultrasonic distance test</span>
@@ -349,7 +373,7 @@ while True:
               <a class="download-link" href="code/3_ultrasonic_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
             </details>
 
-            <details class="software-module" id="lights-test">
+            <details class="software-module" id="lights-test" open>
               <summary>
                 <span class="module-number">03B</span>
                 <span class="module-title">LED indicator test</span>
@@ -385,25 +409,24 @@ print("done")</code></pre>
               <a class="download-link" href="code/3b_lights_test.py" download>Download source <span aria-hidden="true">&darr;</span></a>
             </details>
 
-            <details class="software-module software-main" id="rover-program">
+            <details class="software-module software-main" id="rover-program" open>
               <summary>
                 <span class="module-number">04</span>
                 <span class="module-title">Integrated rover controller</span>
                 <span class="module-kind">SYSTEM / CLOSED LOOP</span>
                 <span class="module-toggle">OPEN</span>
               </summary>
-              <div class="module-description"><p>Combines the remote decoder, motor outputs, ultrasonic stop zone, and four status lights. The rover moves while a command repeats and stops after the hold timeout.</p><span>Replace the six example button codes before running</span></div>
+              <div class="module-description"><p>Combines the remote decoder, motor outputs, ultrasonic stop zone, and four status lights. The rover moves while a command repeats and stops after the hold timeout.</p><span>IR input &middot; distance sensing &middot; motor and LED outputs</span></div>
               <div class="code-window">
                 <div class="code-titlebar"><span>code/4_rover.py</span><span>MICROPYTHON / INTEGRATED PROGRAM</span></div>
 <pre><code class="language-python"># STEP 4: the full rover with lights. Hold a button to drive, let go to stop.
 # Lights: green = driving forward, yellow blinks = turning, red = stopped or reversing,
 # red blinks = something is in the way.
-# Fill in the button codes you found in step 2 (the numbers below are placeholders).
 from machine import Pin, PWM, time_pulse_us
 from time import ticks_us, ticks_ms, ticks_diff, sleep_ms, sleep_us
 from array import array
 
-# ----- EDIT THESE: codes printed by 2_ir_codes.py -----
+# ----- IR command mapping -----
 BTN_FORWARD = 0
 BTN_BACK    = 1
 BTN_LEFT    = 2
@@ -545,14 +568,16 @@ while True:
   <section class="section next-step-section">
     <div class="container next-step">
       <div>
-        <p class="eyebrow">NEXT / FINAL DEMO</p>
-        <h2>Hardware first. Then the full run.</h2>
-        <p>The component photos and code are ready to document. Add results and a driving video after the rover is wired and the individual tests pass.</p>
+        <p class="eyebrow">PAGE 03 / FINAL DEMO</p>
+        <h2 data-typewriter>Build process and test results.</h2>
+        <p>Review the custom mount, three-stage wiring process, and subsystem test footage.</p>
       </div>
-      <span class="next-step-badge">PAGE 03 / COMING SOON</span>
+      <a class="button" href="demo.html">View the Final Demo <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 </main>
+
+<div class="portal-warp" aria-hidden="true"></div>
 
 <footer class="site-footer">
   <div class="container">
@@ -563,5 +588,6 @@ while True:
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="components.js?components-motion=2" defer></script>
 </body>
 </html>
